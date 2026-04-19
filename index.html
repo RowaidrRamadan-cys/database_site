@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Database Systems — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--bg2:#0a0a0a;
+  --purple:#7c3aed;--blue:#2563eb;
+  --pl:#a78bfa;--bl:#60a5fa;
+  --white:#fff;--muted:#94a3b8;
+  --sf:rgba(255,255,255,0.05);
+  --sf2:rgba(255,255,255,0.08);
+  --bd:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--bg);color:var(--white);
+  min-height:100vh;overflow-x:hidden;
+}
+
+/* AMBIENT */
+.amb{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(100px);opacity:0.3}
+.amb1{width:500px;height:500px;background:radial-gradient(circle,#7c3aed,transparent 70%);top:-150px;right:-100px}
+.amb2{width:400px;height:400px;background:radial-gradient(circle,#1d4ed8,transparent 70%);bottom:-100px;left:-80px}
+
+/* ============================== NAVBAR ============================== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:64px;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;
+}
+.nav-brand-wrap{display:flex;flex-direction:column;gap:1px}
+.nav-brand{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:15px;color:var(--white);
+}
+.nav-supervised{font-size:10px;color:var(--muted);letter-spacing:0.3px}
+
+/* Desktop nav center */
+.nav-center{
+  display:flex;gap:6px;align-items:center;
+  overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x mandatory;
+  max-width:calc(100vw - 280px);
+  padding:4px 0;
+}
+.nav-center::-webkit-scrollbar{display:none}
+.nav-pill{
+  flex-shrink:0;
+  scroll-snap-align:start;
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;border-radius:100px;
+  border:1px solid var(--bd);
+  background:transparent;
+  color:var(--muted);font-family:'Tajawal',sans-serif;
+  font-size:12px;font-weight:500;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-pill:hover,.nav-pill.active{
+  background:rgba(124,58,237,0.15);
+  border-color:rgba(124,58,237,0.5);
+  color:var(--white);
+}
+.nav-pill-num{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  color:var(--pl);letter-spacing:0.5px;
+}
+
+/* Dots right side */
+.nav-dots{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.dot{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--bd);background:var(--sf);
+  color:var(--muted);font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .25s;position:relative;
+}
+.dot:hover,.dot.active{
+  border-color:var(--purple);color:var(--white);
+  box-shadow:0 0 16px rgba(124,58,237,0.45);
+}
+.dot.active{background:rgba(124,58,237,0.2)}
+.dot-tip{
+  position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);
+  background:rgba(5,5,5,0.95);border:1px solid rgba(124,58,237,0.3);
+  border-radius:8px;padding:5px 12px;font-size:11px;color:var(--white);
+  white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;
+  font-family:'Tajawal',sans-serif;
+}
+.dot:hover .dot-tip{opacity:1}
+
+/* Mobile nav scroll hint */
+.scroll-hint{
+  display:none;
+  position:absolute;left:0;right:0;bottom:-20px;
+  text-align:center;font-size:10px;color:rgba(255,255,255,0.3);
+}
+
+/* ============================== HOME ============================== */
+#home{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  padding-top:64px;
+}
+
+.home-body{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+}
+
+/* LEFT */
+.home-left{
+  padding:60px 40px 180px;
+  display:flex;flex-direction:column;
+  justify-content:flex-start;
+  position:relative;z-index:2;
+}
+.eyebrow{
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--pl);font-weight:600;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--pl)}
+.home-desc{
+  font-size:14px;line-height:1.85;color:var(--muted);
+  max-width:360px;text-align:justify;margin-bottom:36px;
+}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 28px;border-radius:100px;
+  border:1px solid rgba(124,58,237,0.5);
+  background:transparent;color:var(--white);
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .25s;width:fit-content;
+  position:relative;overflow:hidden;
+}
+.cta::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(37,99,235,0.2));
+  opacity:0;transition:opacity .25s;
+}
+.cta:hover{border-color:var(--purple);box-shadow:0 0 24px rgba(124,58,237,0.35)}
+.cta:hover::after{opacity:1}
+
+/* Chapter grid on home */
+.ch-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:48px;max-width:420px;
+}
+.ch-mini{
+  border-radius:16px;padding:18px;cursor:pointer;
+  transition:all .25s;border:1px solid;
+}
+.ch-mini:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.5)}
+.ch-mini-num{font-size:10px;letter-spacing:2px;margin-bottom:8px;font-weight:700}
+.ch-mini-title{font-size:13px;font-weight:700;color:var(--white)}
+
+/* RIGHT floating */
+.home-right{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.home-right::before{
+  content:'';position:absolute;
+  width:350px;height:350px;
+  background:radial-gradient(circle,rgba(124,58,237,0.18) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.float-wrap{position:relative;width:340px;height:260px}
+.fc{
+  position:absolute;border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,0.8);
+  border:1px solid rgba(124,58,237,0.2);
+}
+.fc1{width:240px;height:165px;top:0;left:20px;
+  background:linear-gradient(135deg,#110822,#081322);
+  animation:fl1 6s ease-in-out infinite;z-index:2}
+.fc2{width:210px;height:155px;bottom:0;right:10px;
+  background:linear-gradient(135deg,#081322,#110822);
+  animation:fl2 6s ease-in-out infinite;z-index:3;
+  border-color:rgba(37,99,235,0.25)}
+@keyframes fl1{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes fl2{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+.fc-inner{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:16px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.06),rgba(37,99,235,0.06));
+}
+.fc-icon{font-size:32px;margin-bottom:8px}
+.fc-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.fc-sub{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+
+/* HERO TEXT — bottom with proper overflow handling */
+.hero-wrap{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.hero-text{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  line-height:0.85;
+  white-space:nowrap;
+  padding:0 40px;
+  font-size:clamp(60px,11vw,130px);
+  background:linear-gradient(180deg,rgba(255,255,255,0.85) 0%,rgba(255,255,255,0.08) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-4px;
+}
+
+/* HOME FOOTER */
+.home-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 40px;border-top:1px solid var(--bd);
+  position:relative;z-index:2;
+  flex-wrap:wrap;gap:8px;
+}
+.hf-left{display:flex;flex-direction:column;gap:2px}
+.hf-left span:first-child{font-size:12px;color:var(--muted)}
+.hf-left span:last-child{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.3px}
+.hf-right{display:flex;gap:16px;align-items:center}
+.hf-link{font-size:12px;color:var(--pl);text-decoration:none;transition:color .2s}
+.hf-link:hover{color:var(--white)}
+
+/* ============================== CHAPTER VIEW ============================== */
+#cv{display:none;min-height:100vh;position:relative;z-index:1;padding-top:64px}
+
+.ch-hdr{
+  padding:48px 40px 40px;
+  border-bottom:1px solid var(--bd);
+  position:relative;
+}
+.ch-hdr-ey{
+  font-size:11px;letter-spacing:3px;color:var(--pl);
+  text-transform:uppercase;font-weight:600;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.ch-hdr-ey::before{content:'';width:20px;height:1px;background:var(--pl)}
+.ch-hdr h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(28px,4vw,52px);font-weight:800;
+  letter-spacing:-1.5px;line-height:1.05;margin-bottom:28px;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 20px;border-radius:100px;
+  border:1px solid var(--bd);background:var(--sf);
+  color:var(--muted);font-family:'Tajawal',sans-serif;
+  font-size:13px;cursor:pointer;transition:all .2s;margin-bottom:24px;
+}
+.back-btn:hover{border-color:rgba(124,58,237,0.4);color:var(--white)}
+
+/* Tab nav — horizontally scrollable on mobile */
+.tab-nav{
+  display:flex;gap:8px;
+  overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x mandatory;
+  padding-bottom:4px;
+}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex-shrink:0;
+  scroll-snap-align:start;
+  padding:8px 18px;border-radius:100px;
+  background:var(--sf);border:1px solid var(--bd);
+  color:var(--muted);font-family:'Tajawal',sans-serif;
+  font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.tab-btn:hover{border-color:rgba(124,58,237,0.4);color:var(--white)}
+.tab-btn.active{background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.5);color:var(--white)}
+
+/* ============================== CONTENT ============================== */
+.content-area{max-width:900px;margin:0 auto;padding:40px 24px 80px}
+
+.card{
+  background:rgba(255,255,255,0.03);
+  border-radius:18px;padding:28px;margin-bottom:18px;
+  border:1px solid var(--bd);
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.card:hover{border-color:rgba(124,58,237,0.3);transform:translateY(-2px)}
+.card-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.ib{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ibl{background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.2)}
+.ibg{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2)}
+.ibgo{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2)}
+.ibp{background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2)}
+.ibr{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2)}
+.ibc{background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2)}
+.card h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white)}
+.card h3{font-size:14px;font-weight:600;color:var(--bl);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:'';width:14px;height:1px;background:var(--bl)}
+.card p{font-size:14px;line-height:1.85;color:var(--muted)}
+.dv{height:1px;background:rgba(255,255,255,0.05);margin:18px 0}
+strong{color:var(--white)}
+ul.bl{list-style:none}
+ul.bl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:14px;color:var(--muted);line-height:1.7}
+ul.bl li:last-child{border-bottom:none}
+ul.bl li::before{content:'▸';color:var(--pl);flex-shrink:0;margin-top:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+.mc{background:rgba(255,255,255,0.03);border:1px solid var(--bd);border-radius:12px;padding:16px;text-align:center;transition:border-color .2s}
+.mc:hover{border-color:rgba(124,58,237,0.3)}
+.mc .mi{font-size:24px;margin-bottom:8px}
+.mc .mn{font-weight:700;font-size:13px;color:var(--white);margin-bottom:5px}
+.mc .md{font-size:12px;color:var(--muted);line-height:1.6}
+.mc .me{margin-top:8px;font-size:11px;color:var(--bl)}
+.hb{background:rgba(124,58,237,0.07);border-right:2px solid var(--purple);border-radius:0 10px 10px 0;padding:13px 16px;margin:13px 0;font-size:14px;color:var(--muted);line-height:1.8}
+.hbg{background:rgba(16,185,129,0.06);border-right-color:#10b981}
+.hbr{background:rgba(239,68,68,0.06);border-right-color:#ef4444}
+.st{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--pl);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.st::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(124,58,237,0.3),transparent)}
+.tag{display:inline-block;padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;margin:3px}
+.tgo{background:rgba(245,158,11,0.1);color:#fbbf24;border:1px solid rgba(245,158,11,0.2)}
+.tbl2{background:rgba(37,99,235,0.1);color:var(--bl);border:1px solid rgba(37,99,235,0.2)}
+code{background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.2);border-radius:5px;padding:2px 7px;font-family:monospace;font-size:12px;color:var(--pl)}
+.sql{background:#050508;border:1px solid rgba(124,58,237,0.18);border-radius:12px;padding:18px;margin:13px 0;font-family:monospace;font-size:12.5px;line-height:1.9;overflow-x:auto;white-space:pre;position:relative}
+.sql::before{content:'SQL';position:absolute;top:10px;right:14px;font-size:9px;letter-spacing:2px;color:rgba(124,58,237,0.45);font-family:'Tajawal',sans-serif;font-weight:700}
+.kw{color:#a78bfa;font-weight:700}.fn{color:#818cf8}.ss{color:#34d399}.cm{color:#475569;font-style:italic}
+.qq{background:rgba(255,255,255,0.03);border:1px solid var(--bd);border-radius:14px;padding:22px;margin-bottom:14px;transition:border-color .2s}
+.qq:hover{border-color:rgba(124,58,237,0.2)}
+.qt{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--white);margin-bottom:14px;line-height:1.5}
+.qo{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:11px 15px;margin-bottom:7px;cursor:pointer;transition:all .2s;font-size:13px;color:var(--muted)}
+.qo:hover{border-color:rgba(124,58,237,0.4);color:var(--white);background:rgba(124,58,237,0.05)}
+.qo.correct{background:rgba(16,185,129,0.07);border-color:#10b981;color:#6ee7b7}
+.qo.wrong{background:rgba(239,68,68,0.07);border-color:#ef4444;color:#fca5a5}
+.ol{width:28px;height:28px;border-radius:50%;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--pl);flex-shrink:0}
+.qr{display:none;margin-top:12px;padding:12px 16px;border-radius:10px;font-size:13px;line-height:1.6}
+.qr.show{display:block}
+.qr.c{background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7}
+.qr.w{background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.25);color:#fca5a5}
+.step{background:rgba(255,255,255,0.03);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:12px;display:flex;gap:16px;transition:border-color .2s}
+.step:hover{border-color:rgba(6,182,212,0.3)}
+.sn{min-width:40px;height:40px;border-radius:10px;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.22);color:#22d3ee;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif}
+.sc .st2{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--white);margin-bottom:7px}
+.sc .sd{font-size:13px;color:var(--muted);line-height:1.7}
+.sc .se{margin-top:9px;font-size:12px;color:#22d3ee;background:rgba(6,182,212,0.05);border:1px solid rgba(6,182,212,0.14);border-radius:8px;padding:9px 12px;line-height:1.8}
+.ratio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ratio-card{background:rgba(255,255,255,0.03);border-radius:12px;padding:16px;text-align:center;border:1px solid var(--bd);transition:all .2s}
+.ratio-card:hover{border-color:rgba(124,58,237,0.3);transform:translateY(-2px)}
+.ratio-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:4px}
+.ratio-label{font-size:11px;color:var(--muted)}
+.ratio-example{font-size:11px;color:var(--bl);margin-top:7px;line-height:1.5}
+.mmtbl{width:100%;border-collapse:separate;border-spacing:0 7px}
+.mmtbl th{font-size:11px;color:var(--muted);font-weight:600;text-align:right;padding:0 12px 6px}
+.mmtbl td{background:rgba(255,255,255,0.03);padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.mmtbl td:first-child{border-radius:8px 0 0 8px;color:var(--white)}
+.mmtbl td:last-child{border-radius:0 8px 8px 0}
+.mono{font-family:monospace;color:var(--bl);font-weight:700}
+.weak-box{border:2px dashed rgba(239,68,68,0.4);border-radius:12px;padding:20px;text-align:center;background:rgba(239,68,68,0.04);position:relative}
+.weak-box::before{content:'Weak Entity';position:absolute;top:-9px;right:14px;background:var(--bg2);padding:0 7px;font-size:10px;color:#ef4444;border:1px solid rgba(239,68,68,0.3);border-radius:5px}
+.reld{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;flex-wrap:wrap}
+.eb{background:rgba(37,99,235,0.1);border:2px solid rgba(37,99,235,0.3);border-radius:8px;padding:9px 18px;font-weight:700;font-size:13px;color:var(--bl)}
+.rb{background:rgba(245,158,11,0.1);border:2px solid rgba(245,158,11,0.3);transform:rotate(45deg);width:60px;height:60px;display:flex;align-items:center;justify-content:center}
+.rb span{transform:rotate(-45deg);font-size:9px;font-weight:700;color:#fbbf24;text-align:center}
+.rl{height:2px;width:30px;background:linear-gradient(90deg,rgba(124,58,237,0.3),rgba(37,99,235,0.3))}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{color:var(--muted);font-weight:600;text-align:right;padding:9px 12px;border-bottom:1px solid var(--bd)}
+.tbl td{color:var(--muted);padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.tbl td:first-child{color:var(--white)}
+.uml-class{border:1px solid rgba(124,58,237,0.3);border-radius:12px;overflow:hidden;background:rgba(124,58,237,0.04);min-width:150px}
+.uml-class .uml-header{background:rgba(124,58,237,0.12);padding:9px 14px;font-weight:700;font-size:13px;color:#c4b5fd;text-align:center;border-bottom:1px solid rgba(124,58,237,0.18)}
+.uml-class .uml-body{padding:9px 14px;font-size:11px;color:var(--muted);line-height:1.8}
+.uml-class .uml-ops{padding:9px 14px;font-size:11px;color:#a78bfa;border-top:1px solid rgba(124,58,237,0.14);line-height:1.8}
+.scrolltop{position:fixed;bottom:24px;left:24px;width:42px;height:42px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.4);border-radius:50%;color:var(--white);font-size:16px;cursor:pointer;opacity:0;transition:all .3s;z-index:200;backdrop-filter:blur(10px)}
+.scrolltop.vis{opacity:1}
+.scrolltop:hover{background:rgba(124,58,237,0.4);box-shadow:0 0 18px rgba(124,58,237,0.4)}
+
+/* ============================== RESPONSIVE ============================== */
+@media(max-width:900px){
+  .navbar{padding:0 16px}
+  .nav-dots{display:none}
+  .home-body{grid-template-columns:1fr}
+  .home-right{display:none}
+  .home-left{padding:40px 20px 160px}
+  .hero-text{font-size:clamp(48px,14vw,80px);letter-spacing:-2px;padding:0 20px}
+  .home-footer{padding:14px 20px}
+  .ch-grid{max-width:100%;grid-template-columns:1fr 1fr}
+  .ch-hdr{padding:32px 20px 28px}
+  .content-area{padding:24px 16px 60px}
+  .ratio-grid{grid-template-columns:1fr}
+  .tab-nav{-webkit-overflow-scrolling:touch}
+}
+@media(max-width:480px){
+  .nav-brand{font-size:13px}
+  .nav-supervised{font-size:9px}
+  .hero-text{font-size:clamp(40px,13vw,68px);letter-spacing:-1.5px}
+  .ch-grid{grid-template-columns:1fr 1fr}
+  .card{padding:20px}
+  .card h2{font-size:16px}
+  .ch-hdr h1{font-size:24px}
+  .g2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="amb amb1"></div>
+<div class="amb amb2"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand-wrap">
+    <span class="nav-brand">Rowaid Ramadan</span>
+  </div>
+  <div class="nav-center" id="nav-center"></div>
+  <div class="nav-dots" id="nav-dots"></div>
+</nav>
+
+<!-- HOME -->
+<div id="home">
+  <div class="home-body">
+    <div class="home-left">
+      <div class="eyebrow">Database Systems Study Guide</div>
+      <p class="home-desc">دليل دراسي تفاعلي شامل يغطي مفاهيم قواعد البيانات من نموذج ER إلى SQL المتقدم والـ Mapping. اختر الفصل وابدأ رحلة الفهم.</p>
+      <button class="cta" onclick="goToChapter(1)">ابدأ الدراسة ←</button>
+      <div class="ch-grid">
+        <div class="ch-mini" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.2)" onclick="goToChapter(1)" onmouseover="this.style.borderColor='rgba(124,58,237,0.5)'" onmouseout="this.style.borderColor='rgba(124,58,237,0.2)'">
+          <div class="ch-mini-num" style="color:#a78bfa">CH 01</div><div class="ch-mini-title">Databases & Users</div>
+        </div>
+        <div class="ch-mini" style="background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.2)" onclick="goToChapter(3)" onmouseover="this.style.borderColor='rgba(37,99,235,0.5)'" onmouseout="this.style.borderColor='rgba(37,99,235,0.2)'">
+          <div class="ch-mini-num" style="color:#60a5fa">CH 03</div><div class="ch-mini-title">ER Model</div>
+        </div>
+        <div class="ch-mini" style="background:rgba(245,158,11,0.07);border-color:rgba(245,158,11,0.2)" onclick="goToChapter(5)" onmouseover="this.style.borderColor='rgba(245,158,11,0.5)'" onmouseout="this.style.borderColor='rgba(245,158,11,0.2)'">
+          <div class="ch-mini-num" style="color:#fbbf24">CH 05</div><div class="ch-mini-title">Relational Model</div>
+        </div>
+        <div class="ch-mini" style="background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2)" onclick="goToChapter(6)" onmouseover="this.style.borderColor='rgba(139,92,246,0.5)'" onmouseout="this.style.borderColor='rgba(139,92,246,0.2)'">
+          <div class="ch-mini-num" style="color:#a78bfa">CH 06</div><div class="ch-mini-title">Basic SQL</div>
+        </div>
+        <div class="ch-mini" style="background:rgba(239,68,68,0.07);border-color:rgba(239,68,68,0.2)" onclick="goToChapter(7)" onmouseover="this.style.borderColor='rgba(239,68,68,0.5)'" onmouseout="this.style.borderColor='rgba(239,68,68,0.2)'">
+          <div class="ch-mini-num" style="color:#f87171">CH 07</div><div class="ch-mini-title">Complex SQL</div>
+        </div>
+        <div class="ch-mini" style="background:rgba(6,182,212,0.07);border-color:rgba(6,182,212,0.2)" onclick="goToChapter(9)" onmouseover="this.style.borderColor='rgba(6,182,212,0.5)'" onmouseout="this.style.borderColor='rgba(6,182,212,0.2)'">
+          <div class="ch-mini-num" style="color:#22d3ee">CH 09</div><div class="ch-mini-title">ER Mapping</div>
+        </div>
+      </div>
+    </div>
+    <div class="home-right">
+      <div class="float-wrap">
+        <div class="fc fc1"><div class="fc-inner"><div class="fc-icon">🗄️</div><div class="fc-name">ER Model</div><div class="fc-sub">Entity Relationships</div></div></div>
+        <div class="fc fc2"><div class="fc-inner"><div class="fc-icon">💻</div><div class="fc-name">SQL</div><div class="fc-sub">Structured Query Language</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO TITLE -->
+  <div class="hero-wrap">
+    <div class="hero-text">Database</div>
+    <div class="hero-text">Systems</div>
+  </div>
+
+  <div class="home-footer">
+    <div class="hf-left">
+      <span>2026 — Database Systems</span>
+      
+    </div> 
+    <div class="hf-right">
+      <a href="https://www.linkedin.com/in/rowaid-ramadan-42b553370" target="_blank" class="hf-link">LinkedIn</a>
+      <a href="https://www.instagram.com/rowaid_ramadan" target="_blank" class="hf-link">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER VIEW -->
+<div id="cv">
+  <div class="ch-hdr">
+    <div class="ch-hdr-ey" id="ch-ey">Chapter</div>
+    <button class="back-btn" onclick="goHome()">← الرئيسية</button>
+    <h1 id="ch-ttl">Title</h1>
+    <div class="tab-nav" id="tab-nav"></div>
+  </div>
+  <div class="content-area" id="carea"></div>
+</div>
+
+<button class="scrolltop" id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const CHAPTERS={
+  1:{title:"Databases and Database Users",short:"Databases",tabs:["أنواع DB وBig Data","التعريفات والـ DBMS","خصائص DBMS","المستخدمون","مزايا DB","اختبار"]},
+  3:{title:"ER Model — نمذجة البيانات",short:"ER Model",tabs:["مقدمة ER","الكيانات والخصائص","Weak Entity","العلاقات","القيود min-max","COMPANY Database","UML وER","اختبار"]},
+  5:{title:"The Relational Data Model",short:"Relational",tabs:["مفاهيم النموذج","التعريفات الرسمية","Key Constraints","قيود السلامة","عمليات التحديث","اختبار"]},
+  6:{title:"Basic SQL",short:"Basic SQL",tabs:["مقدمة SQL","أنواع البيانات","CREATE TABLE","SELECT وWHERE","DML","اختبار"]},
+  7:{title:"More SQL: Complex Queries",short:"Complex SQL",tabs:["NULL وThree-Logic","Nested Queries","JOINs","Aggregate وGROUP BY","Views وTriggers","اختبار"]},
+  9:{title:"Mapping ER to Relational",short:"ER Mapping",tabs:["نظرة عامة","الخطوات 1-3","الخطوات 4-7","مثال COMPANY","ملخص الجدول","اختبار"]}
+};
+const NUMS={1:"01",3:"03",5:"05",6:"06",7:"07",9:"09"};
+const COLS={1:"#7c3aed",3:"#2563eb",5:"#f59e0b",6:"#8b5cf6",7:"#ef4444",9:"#06b6d4"};
+let curCh=null;
+
+// Build navbar pills + dots
+(function(){
+  const center=document.getElementById('nav-center');
+  const dots=document.getElementById('nav-dots');
+  Object.entries(CHAPTERS).forEach(([n,ch])=>{
+    const p=document.createElement('div');
+    p.className='nav-pill';p.id='np'+n;
+    p.innerHTML=`<span class="nav-pill-num">${NUMS[n]}</span><span>${ch.short}</span>`;
+    p.onclick=()=>goToChapter(+n);
+    center.appendChild(p);
+    const d=document.createElement('div');
+    d.className='dot';d.id='dot'+n;
+    d.innerHTML=`${NUMS[n]}<div class="dot-tip">${ch.short}</div>`;
+    d.onclick=()=>goToChapter(+n);
+    dots.appendChild(d);
+  });
+})();
+
+function goToChapter(n){
+  document.getElementById('home').style.display='none';
+  document.getElementById('cv').style.display='block';
+  openCh(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openCh(n){
+  curCh=n;
+  document.querySelectorAll('.nav-pill').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.dot').forEach(el=>{el.classList.remove('active');el.style.boxShadow=''});
+  const np=document.getElementById('np'+n);
+  if(np)np.classList.add('active');
+  const d=document.getElementById('dot'+n);
+  if(d){d.classList.add('active');d.style.boxShadow=`0 0 16px ${COLS[n]}55`}
+  document.getElementById('ch-ey').textContent='Chapter '+NUMS[n];
+  const ttl=document.getElementById('ch-ttl');
+  ttl.textContent=CHAPTERS[n].title;
+  ttl.style.cssText=`background:linear-gradient(135deg,#fff 0%,${COLS[n]} 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text`;
+  const nav=document.getElementById('tab-nav');
+  nav.innerHTML='';
+  CHAPTERS[n].tabs.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='tab-btn'+(i===0?' active':'');
+    b.textContent=t;
+    b.onclick=()=>{
+      nav.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');showTab(t);
+    };
+    nav.appendChild(b);
+  });
+  showTab(CHAPTERS[n].tabs[0]);
+}
+function showTab(tab){
+  const key=curCh+'_'+tab;
+  const html=C[key]||'<p style="color:var(--muted);padding:40px;text-align:center">قريباً...</p>';
+  document.getElementById('carea').innerHTML='<div style="animation:fadeUp .35s ease">'+html+'</div>';
+}
+function goHome(){
+  document.getElementById('home').style.display='block';
+  document.getElementById('cv').style.display='none';
+  document.querySelectorAll('.nav-pill,.dot').forEach(el=>{el.classList.remove('active');el.style&&(el.style.boxShadow='')});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function ans(el,correct,id){
+  const q=el.parentElement;
+  if(q.querySelector('.correct')||q.querySelector('.wrong'))return;
+  el.classList.add(correct?'correct':'wrong');
+  const r=document.getElementById(id);
+  if(r)r.classList.add('show',correct?'c':'w');
+  if(!correct)q.querySelectorAll('.qo').forEach(o=>{
+    if(o!==el&&(o.getAttribute('onclick')||'').includes('true'))
+      setTimeout(()=>o.classList.add('correct'),300);
+  });
+}
+window.addEventListener('scroll',()=>document.getElementById('stb').classList.toggle('vis',window.scrollY>180));
+
+const C={};
+C["1_أنواع DB وBig Data"]=`<div class="st">أنواع قواعد البيانات والـ Big Data</div>
+<div class="card"><div class="ch"><div class="ib ibl">🗄️</div><h2>أنواع التطبيقات</h2></div>
+<div class="g2">
+<div><h3>تطبيقات تقليدية</h3><ul class="bl">
+<li>قواعد بيانات نصية ورقمية</li>
+<li>أنظمة البنوك والتأمين والنقل</li>
+<li>إدارة سجلات الموظفين والمخازن</li>
+</ul></div>
+<div><h3>تطبيقات حديثة</h3><ul class="bl">
+<li><strong>Multimedia Databases</strong> — صوت وصورة وفيديو</li>
+<li><strong>GIS</strong> — Geographic Information Systems</li>
+<li><strong>Biological &amp; Genome Databases</strong></li>
+<li><strong>Data Warehouses</strong> — مستودعات البيانات</li>
+<li><strong>Mobile &amp; Real-time Databases</strong></li>
+</ul></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">📊</div><h2>Big Data</h2></div>
+<div class="hb"><strong>تعريف Gartner 2012:</strong> بيانات عالية الحجم والسرعة والتنوع تتطلب أشكالاً جديدة من المعالجة لتمكين اتخاذ قرارات أفضل.</div>
+<div class="g3" style="margin-top:16px">
+<div class="mc"><div class="mi">📦</div><div class="mn">Volume</div><div class="md">حجم ضخم — petabytes ومافوق</div></div>
+<div class="mc"><div class="mi">⚡</div><div class="mn">Velocity</div><div class="md">سرعة عالية في التوليد والمعالجة</div></div>
+<div class="mc"><div class="mi">🌈</div><div class="mn">Variety</div><div class="md">تنوع — مهيكلة وغير مهيكلة ونصية وصور</div></div>
+</div>
+<div class="dv"></div><h3>أمثلة واقعية</h3>
+<ul class="bl">
+<li>Walmart: أكثر من مليون معاملة/ساعة — 2.5 petabytes</li>
+<li>Facebook: 40 مليار صورة من مستخدميه</li>
+<li>Falcon Credit Card System: يحمي 2.1 مليار حساب</li>
+</ul>
+<div class="dv"></div><h3>تقنيات Big Data</h3>
+<ul class="bl">
+<li><strong>Hadoop &amp; MapReduce:</strong> من Yahoo وGoogle لمعالجة البيانات الموزعة</li>
+<li><strong>NOSQL Systems:</strong> غير علائقية ومرنة للبيانات غير المهيكلة</li>
+<li><strong>Apache Spark:</strong> أسرع من Hadoop</li>
+<li><strong>Cloud Storage:</strong> مراكز بيانات ضخمة — تخزين غير محدود</li>
+</ul></div>`;
+C["1_التعريفات والـ DBMS"]=`<div class="st">التعريفات الأساسية</div>
+<div class="card"><div class="ch"><div class="ib ibl">📖</div><h2>المصطلحات الجوهرية</h2></div>
+<div class="g4">
+<div class="mc"><div class="mi">🗃️</div><div class="mn">Database</div><div class="md">مجموعة بيانات مترابطة ذات معنى ضمني</div></div>
+<div class="mc"><div class="mi">📊</div><div class="mn">Data</div><div class="md">حقائق معروفة يمكن تسجيلها ولها معنى ضمني</div></div>
+<div class="mc"><div class="mi">🌐</div><div class="mn">Mini-world</div><div class="md">جزء من العالم الحقيقي تصفه قاعدة البيانات</div></div>
+<div class="mc"><div class="mi">⚙️</div><div class="mn">DBMS</div><div class="md">برنامج يسهّل إنشاء وصيانة قاعدة البيانات</div></div>
+<div class="mc"><div class="mi">💾</div><div class="mn">Database System</div><div class="md">DBMS + البيانات (+ التطبيقات أحياناً)</div></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibp">⚙️</div><h2>ما يوفره DBMS</h2></div>
+<ul class="bl">
+<li><strong>Define:</strong> تحديد أنواع البيانات وهياكلها وقيودها عبر DDL</li>
+<li><strong>Construct:</strong> تحميل البيانات الأولية وتخزينها على وسيط ثانوي</li>
+<li><strong>Manipulate:</strong> استعلام وتقارير + إدراج وحذف وتحديث + وصول عبر الويب</li>
+<li><strong>Process &amp; Share:</strong> دعم مستخدمين متزامنين مع ضمان صحة البيانات واتساقها</li>
+</ul></div>
+<div class="card"><div class="ch"><div class="ib ibg">🏫</div><h2>مثال: قاعدة بيانات UNIVERSITY</h2></div>
+<div class="g2">
+<div><h3>الكيانات</h3><ul class="bl"><li>STUDENTs — الطلاب</li><li>COURSEs — المقررات</li><li>SECTIONs — الشعب</li><li>DEPARTMENTs — الأقسام</li><li>INSTRUCTORs — التدريس</li></ul></div>
+<div><h3>العلاقات</h3><ul class="bl"><li>Sections تابعة لـ Courses</li><li>Students يسجلون في Sections</li><li>Courses لها Prerequisites</li><li>Instructors يدرّسون Sections</li><li>Students ينتمون لـ Departments</li></ul></div>
+</div></div>`;
+C["1_خصائص DBMS"]=`<div class="st">الخصائص الرئيسية لنهج DBMS</div>
+<div class="card"><div class="ch"><div class="ib ibc">🔑</div><h2>Self-describing Nature</h2></div>
+<p>الـ DBMS Catalog يخزن <strong>Meta-data</strong> — وصف هيكل قاعدة البيانات. هذا يسمح للـ DBMS بالعمل مع تطبيقات مختلفة.</p>
+<div class="hb"><strong>مثال Meta-data:</strong> "جدول EMPLOYEE له أعمدة: SSN (CHAR 9)، Fname (VARCHAR 15)، Salary (DECIMAL 10,2)"<br>هذا الوصف هو الـ Meta-data — البيانات التي تصف البيانات.</div></div>
+<div class="card"><div class="ch"><div class="ib ibl">🔒</div><h2>Program-Data Independence</h2></div>
+<p>يمكن تغيير هياكل البيانات وطرق التخزين <strong>دون تغيير البرامج</strong> التي تصل لقاعدة البيانات.</p>
+<div class="hb"><strong>مثال:</strong> إضافة عمود جديد لجدول EMPLOYEE لا يستلزم تعديل كل برامج التطبيقات.</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🎭</div><h2>Data Abstraction وMultiple Views</h2></div>
+<div class="g2">
+<div><h3>Data Abstraction</h3><ul class="bl"><li>إخفاء تفاصيل التخزين الفيزيائي عن المستخدم</li><li>مستويات: فيزيائي ← مفاهيمي ← خارجي (View)</li></ul></div>
+<div><h3>Multiple Views</h3><ul class="bl"><li>كل مستخدم يرى فقط ما يخصه</li><li>View للمحاسبة يختلف عن View للمبيعات</li><li>مستوى أمان وخصوصية إضافي</li></ul></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibr">⚡</div><h2>Concurrency Control وOLTP</h2></div>
+<p>الـ DBMS يضمن تنفيذ صحيح للمعاملات المتزامنة — <strong>OLTP</strong> يدعم مئات المعاملات/ثانية.</p>
+<ul class="bl">
+<li>كل Transaction تُنفَّذ بشكل صحيح أو تُلغى (Atomicity)</li>
+<li>Recovery subsystem يضمن بقاء تأثير كل Transaction مكتملة</li>
+<li>مثال: حجوزات الطيران — مئات المستخدمين يحجزون بأمان في نفس الوقت</li>
+</ul></div>`;
+C["1_المستخدمون"]=`<div class="st">أصناف مستخدمي قاعدة البيانات</div>
+<div class="card"><div class="ch"><div class="ib ibl">👥</div><h2>Actors on the Scene</h2></div>
+<div class="g4">
+<div class="mc"><div class="mi">👑</div><div class="mn">DBA</div><div class="md">Database Administrator — يتحكم بالصلاحيات والموارد والأداء</div></div>
+<div class="mc"><div class="mi">📐</div><div class="mn">Database Designer</div><div class="md">يصمم هيكل قاعدة البيانات بناءً على متطلبات المستخدمين</div></div>
+<div class="mc"><div class="mi">👤</div><div class="mn">Casual End-User</div><div class="md">يصل للبيانات أحياناً عند الحاجة</div></div>
+<div class="mc"><div class="mi">🏧</div><div class="mn">Naive/Parametric</div><div class="md">معاملات جاهزة (Canned) — صراف بنك، موظف حجوزات، مستخدم موبايل</div></div>
+<div class="mc"><div class="mi">🔬</div><div class="mn">Sophisticated</div><div class="md">محللو أعمال وعلماء — يعرفون النظام جيداً</div></div>
+<div class="mc"><div class="mi">💻</div><div class="mn">App Programmer</div><div class="md">System Analysts وApplication Programmers وBusiness Analysts</div></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🔧</div><h2>Workers Behind the Scene</h2></div>
+<ul class="bl">
+<li><strong>System Designers &amp; Implementors:</strong> يصممون وينفذون حزم DBMS كوحدات وواجهات</li>
+<li><strong>Tool Developers:</strong> يطورون أدوات النمذجة والأداء والاختبار وبناء الواجهات</li>
+<li><strong>Operators &amp; Maintenance Personnel:</strong> يديرون بيئة تشغيل النظام من أجهزة وبرمجيات</li>
+</ul></div>`;
+C["1_مزايا DB"]=`<div class="st">مزايا نهج قاعدة البيانات والتاريخ</div>
+<div class="card"><div class="ch"><div class="ib ibg">✅</div><h2>المزايا الأساسية</h2></div>
+<ul class="bl">
+<li><strong>التحكم بالتكرار:</strong> تخزين البيانات مرة واحدة — تقليل التناقضات والجهد</li>
+<li><strong>مشاركة البيانات:</strong> عدة مستخدمين وتطبيقات تصل للبيانات ذاتها بأمان</li>
+<li><strong>تقييد الوصول:</strong> صلاحيات محددة لكل مستخدم — DBA فقط له أوامر مميزة</li>
+<li><strong>تخزين دائم:</strong> بقاء البيانات بعد انتهاء البرنامج (Persistent Storage)</li>
+<li><strong>Indexes للأداء:</strong> هياكل تسريع عمليات البحث والاسترجاع</li>
+<li><strong>Query Optimization:</strong> الـ DBMS يختار أفضل طريقة تنفيذ</li>
+<li><strong>Backup &amp; Recovery:</strong> استرداد البيانات بعد الأعطال</li>
+<li><strong>Multiple Interfaces:</strong> GUI، برمجي، استعلام مباشر — لمختلف أصناف المستخدمين</li>
+<li><strong>Integrity Constraints:</strong> تُفرض تلقائياً — Key constraints, Referential integrity</li>
+</ul></div>
+<div class="card"><div class="ch"><div class="ib ibl">📈</div><h2>التطور التاريخي</h2></div>
+<ul class="bl">
+<li><strong>منتصف 1960s-70s:</strong> النماذج الهرمية والشبكية — IMS من IBM</li>
+<li><strong>1970:</strong> Dr. E.F. Codd (IBM) يقترح النموذج العلائقي — جائزة ACM Turing</li>
+<li><strong>1980s:</strong> RDBMS التجارية — Oracle وDB2</li>
+<li><strong>1990s:</strong> OODBMSs للتطبيقات المعقدة — ORDBMSs</li>
+<li><strong>2000s:</strong> بيانات الويب — HTML/XML/PHP/JavaScript</li>
+<li><strong>2010s+:</strong> Big Data — Hadoop — NOSQL — Cloud — AI/ML</li>
+</ul></div>
+<div class="card"><div class="ch"><div class="ib ibr">🚫</div><h2>متى لا نستخدم DBMS؟</h2></div>
+<div class="g2">
+<div><h3>قد يكون غير ضروري</h3><ul class="bl"><li>التطبيق بسيط وغير متوقع تغييره</li><li>لا حاجة لمستخدمين متزامنين</li></ul></div>
+<div><h3>قد لا يكون مجدياً</h3><ul class="bl"><li>نظم مدمجة (Embedded) محدودة المساحة</li><li>متطلبات real-time صارمة جداً</li><li>Overhead عالٍ للأمان والتزامن والاسترداد</li></ul></div>
+</div></div>`;
+C["1_اختبار"]=`<div class="st">اختبر نفسك — الفصل الأول</div>
+<div class="qq"><div class="qt">١. ما الفرق بين Database وDatabase System؟</div>
+<div class="qo" onclick="ans(this,false,'q1a')"><div class="ol">أ</div>لا فرق بينهما</div>
+<div class="qo" onclick="ans(this,true,'q1a')"><div class="ol">ب</div>Database = البيانات فقط، Database System = DBMS + البيانات (+ التطبيقات أحياناً)</div>
+<div class="qo" onclick="ans(this,false,'q1a')"><div class="ol">ج</div>Database System = البيانات فقط</div>
+<div id="q1a" class="qr">Database هي مجموعة البيانات المترابطة. Database System يشمل DBMS مع البيانات وأحياناً التطبيقات.</div></div>
+<div class="qq"><div class="qt">٢. ما هي الـ Meta-data وأين تُخزَّن؟</div>
+<div class="qo" onclick="ans(this,false,'q1b')"><div class="ol">أ</div>البيانات الكبيرة المخزنة في السحابة</div>
+<div class="qo" onclick="ans(this,true,'q1b')"><div class="ol">ب</div>وصف هيكل قاعدة البيانات (أنواع البيانات، الهياكل، القيود) — تُخزَّن في الـ DBMS Catalog</div>
+<div class="qo" onclick="ans(this,false,'q1b')"><div class="ol">ج</div>البيانات المشفرة</div>
+<div id="q1b" class="qr">Meta-data = البيانات التي تصف البيانات. تُخزَّن في الـ DBMS Catalog وتُمكّن النظام من العمل مع تطبيقات مختلفة.</div></div>
+<div class="qq"><div class="qt">٣. ما هي الـ 3V's في Big Data؟</div>
+<div class="qo" onclick="ans(this,false,'q1c')"><div class="ol">أ</div>Value, Validity, Volume</div>
+<div class="qo" onclick="ans(this,true,'q1c')"><div class="ol">ب</div>Volume (الحجم)، Velocity (السرعة)، Variety (التنوع)</div>
+<div class="qo" onclick="ans(this,false,'q1c')"><div class="ol">ج</div>Velocity, Visibility, Veracity</div>
+<div id="q1c" class="qr">الـ 3V's: Volume = حجم ضخم، Velocity = سرعة توليد ومعالجة، Variety = أنواع مختلفة من البيانات.</div></div>
+<div class="qq"><div class="qt">٤. ما الفرق بين Program-data Independence وData Abstraction؟</div>
+<div class="qo" onclick="ans(this,false,'q1d')"><div class="ol">أ</div>لا فرق — كلاهما نفس المفهوم</div>
+<div class="qo" onclick="ans(this,true,'q1d')"><div class="ol">ب</div>Program-data Independence = تغيير الهيكل دون تغيير البرامج. Data Abstraction = إخفاء تفاصيل التخزين وعرض نموذج مفاهيمي</div>
+<div class="qo" onclick="ans(this,false,'q1d')"><div class="ol">ج</div>Data Abstraction = تشفير البيانات</div>
+<div id="q1d" class="qr">Program-data Independence: تغيير هيكل التخزين لا يستلزم تعديل البرامج. Data Abstraction: إخفاء التفاصيل الفيزيائية وعرض نموذج مفاهيمي عبر Data Model.</div></div>`;
+C["3_مقدمة ER"]=`<div class="st">مقدمة نموذج Entity-Relationship</div>
+<div class="card"><div class="ch"><div class="ib ibl">🎯</div><h2>ما هو نموذج ER؟</h2></div>
+<p>نموذج Entity-Relationship هو <strong>أداة تصميم مفاهيمي</strong> لقواعد البيانات. طوّره <strong>Peter Chen</strong> عام 1976.</p>
+<div class="dv"></div>
+<div class="g2">
+<div><h3>مرحلتا التصميم</h3><ul class="bl"><li><strong>Database Design:</strong> التصميم المفاهيمي — هذا الفصل</li><li><strong>Applications Design:</strong> البرامج والواجهات — هندسة البرمجيات</li></ul></div>
+<div><h3>منهجيات التصميم</h3><ul class="bl"><li><strong>ER Diagrams</strong> — هذا الفصل</li><li><strong>EER Diagrams</strong> — الفصل الرابع (موسّع)</li><li><strong>UML Class Diagrams</strong> — شائع في الصناعة</li></ul></div>
+</div>
+<div class="dv"></div>
+<div class="g3">
+<div class="mc"><div class="mi">🗂️</div><div class="mn">Entities</div><div class="md">الأشياء الموجودة في العالم الحقيقي</div><div class="me">موظف، قسم، مشروع</div></div>
+<div class="mc"><div class="mi">🏷️</div><div class="mn">Attributes</div><div class="md">خصائص تصف الكيان وتميّزه</div><div class="me">الاسم، العمر، الراتب</div></div>
+<div class="mc"><div class="mi">🔗</div><div class="mn">Relationships</div><div class="md">روابط ذات معنى بين الكيانات</div><div class="me">يعمل في، يدير</div></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibg">📐</div><h2>رموز مخطط ER</h2></div>
+<div class="g2">
+<div><ul class="bl">
+<li><strong>مستطيل □</strong> — Entity Type</li>
+<li><strong>بيضاوي ○</strong> — Attribute</li>
+<li><strong>بيضاوي مزدوج ⊙</strong> — Multi-valued Attribute</li>
+<li><strong>بيضاوي منقّط ◌</strong> — Derived Attribute</li>
+<li><strong>خط تحت الاسم</strong> — Key Attribute</li>
+</ul></div>
+<div><ul class="bl">
+<li><strong>معيّن ◇</strong> — Relationship Type</li>
+<li><strong>معيّن مزدوج ◈</strong> — Identifying Relationship</li>
+<li><strong>مستطيل مزدوج ⊡</strong> — Weak Entity</li>
+<li><strong>خط مزدوج ══</strong> — Total Participation</li>
+<li><strong>خط عادي ─</strong> — Partial Participation</li>
+</ul></div>
+</div></div>`;
+C["3_الكيانات والخصائص"]=`<div class="st">الكيانات والخصائص</div>
+<div class="card"><div class="ch"><div class="ib ibl">🗂️</div><h2>Entity — الكيان</h2></div>
+<p>شيء أو شخص أو مفهوم موجود في العالم الحقيقي يمكن التمييز بينه وبين غيره.</p>
+<div class="hb"><strong>مثال:</strong> الموظف "John Smith" كيان من نوع EMPLOYEE — له خصائص: Name, SSN, Address, Sex, BirthDate</div>
+<div class="dv"></div>
+<div class="g2">
+<div><h3>Entity Type مقابل Entity Set</h3><ul class="bl">
+<li><strong>Type:</strong> الوصف المجرد — تعريف "موظف"</li>
+<li><strong>Set:</strong> الكيانات الفعلية المخزنة حالياً</li>
+<li>Entity Set = الحالة الراهنة — تتغير بإضافة/حذف كيانات</li>
+</ul></div>
+<div><h3>Key Attribute — المفتاح</h3><ul class="bl">
+<li>قيمة فريدة لكل كيان من نفس النوع</li>
+<li>يُشار إليه بخط تحته في مخطط ER</li>
+<li>قد يكون مركّباً — مثل {State, Reg#} للسيارة</li>
+<li>قد يكون للكيان أكثر من مفتاح (Candidate Keys)</li>
+</ul></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🏷️</div><h2>أنواع الخصائص</h2></div>
+<div class="g4">
+<div class="mc"><div class="mi">🔵</div><div class="mn">Simple/Atomic</div><div class="md">قيمة واحدة لا تقبل التقسيم</div><div class="me">SSN, Sex, Age, Salary</div></div>
+<div class="mc"><div class="mi">🧩</div><div class="mn">Composite</div><div class="md">تتألف من عدة مكونات</div><div class="me">Address(Street,City,State,Zip)</div></div>
+<div class="mc"><div class="mi">🔢</div><div class="mn">Multi-valued</div><div class="md">أكثر من قيمة — تُكتب بين {}</div><div class="me">{Color}, {PreviousDegrees}</div></div>
+<div class="mc"><div class="mi">📐</div><div class="mn">Derived</div><div class="md">تُحسب من خصائص أخرى — بيضاوي منقّط</div><div class="me">Age من BirthDate</div></div>
+</div>
+<div class="hb" style="margin-top:16px"><strong>مثال متداخل:</strong> {PreviousDegrees(College, Year, Degree, Field)} — مركّبة ومتعددة القيم في آنٍ معاً.</div>
+<div class="dv"></div>
+<h3>Value Sets — مجالات القيم</h3>
+<ul class="bl">
+<li>كل خاصية بسيطة مرتبطة بمجموعة القيم المقبولة</li>
+<li><code>Lastname</code>: سلسلة أحرف بحد أقصى 15 حرفاً</li>
+<li><code>Sex</code>: عدد من {'M', 'F'} — enumerated type</li>
+<li><strong>رياضياً:</strong> A : E → P(V) — الخاصية A دالة من الكيان E إلى مجموعة قوى V</li>
+</ul></div>`;
+C["3_Weak Entity"]=`<div class="st">Weak Entity Type — الكيان الضعيف</div>
+<div class="card"><div class="ch"><div class="ib ibr">⚡</div><h2>تعريف الكيان الضعيف</h2></div>
+<p>كيان <strong>لا يملك مفتاحاً خاصاً به</strong> ويعتمد في تعريفه على كيان آخر (المالك — Owner/Identifying Entity).</p>
+<div class="dv"></div>
+<div class="g2">
+<div style="display:flex;justify-content:center;align-items:center">
+<div class="weak-box">
+  <div style="font-weight:800;font-size:18px;color:#fca5a5;margin-bottom:8px">DEPENDENT</div>
+  <div style="font-size:13px;color:var(--mu)">
+    <span style="text-decoration:underline dotted;color:#fca5a5">FirstName</span> (partial key)<br>
+    BirthDate, Sex, Relationship
+  </div>
+</div>
+</div>
+<div><ul class="bl">
+<li>يُعرَّف بـ <strong>Partial Key</strong> + الكيان المالك</li>
+<li>الـ Partial Key يُرسم بخط منقّط تحته</li>
+<li>يُرمز للكيان الضعيف بـ <strong>مستطيل مزدوج ⊡</strong></li>
+<li>العلاقة التعريفية بـ <strong>معيّن مزدوج ◈</strong></li>
+<li>مشاركته في العلاقة التعريفية Total دائماً</li>
+</ul></div>
+</div>
+<div class="hb"><strong>مثال:</strong> DEPENDENT يُعرَّف بـ (FirstName + SSN الموظف)<br>لأن عدة موظفين قد يكون لهم معالون بنفس الاسم — الاسم وحده لا يكفي للتفرّد.<br>PK الكامل = {ESSN + Dependent_name}</div></div>`;
+C["3_العلاقات"]=`<div class="st">العلاقات وأنواعها</div>
+<div class="card"><div class="ch"><div class="ib ibl">🔗</div><h2>Relationship — العلاقة</h2></div>
+<p>رابط بمعنى محدد بين كيانين أو أكثر.</p>
+<div class="reld"><div class="eb">EMPLOYEE</div><div class="rl"></div><div class="rb"><span>WORKS_ON</span></div><div class="rl"></div><div class="eb">PROJECT</div></div>
+<div class="dv"></div>
+<div class="g2">
+<div><h3>Relationship Type مقابل Set</h3><ul class="bl">
+<li><strong>Type:</strong> الوصف المجرد — الاسم والكيانات والقيود</li>
+<li><strong>Set:</strong> الحالة الحالية للعلاقات المخزنة</li>
+</ul></div>
+<div><h3>درجة العلاقة (Degree)</h3><ul class="bl">
+<li><strong>Binary:</strong> بين كيانين — الأكثر شيوعاً</li>
+<li><strong>Ternary:</strong> بين ثلاثة كيانات</li>
+<li>العلاقة الثلاثية ≠ ثلاث علاقات ثنائية</li>
+</ul></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🔄</div><h2>Recursive Relationship — SUPERVISION</h2></div>
+<p>علاقة بين <strong>نفس نوع الكيان في أدوار مختلفة</strong>.</p>
+<div class="hb"><strong>مثال: SUPERVISION</strong><br>
+EMPLOYEE يشارك مرتين في دورين مختلفين:<br>
+• <strong>Supervisor (المشرف):</strong> الموظف كرئيس<br>
+• <strong>Supervisee (المرؤوس):</strong> الموظف كمرؤوس<br>
+في مخطط ER: يجب كتابة أسماء الأدوار (Role Names) لتمييز المشاركتين.</div></div>
+<div class="card"><div class="ch"><div class="ib ibg">📎</div><h2>Relationship Attributes</h2></div>
+<p>العلاقة نفسها يمكن أن تملك خصائص — تصف معلومات عن العلاقة لا عن الكيانات.</p>
+<div class="hb"><strong>مثال:</strong> <code>HoursPerWeek</code> في WORKS_ON — تعتمد على كلٍّ من الموظف والمشروع معاً.<br>
+ليست للموظف وحده ولا للمشروع وحده — شائعة في علاقات M:N.</div></div>`;
+C["3_القيود min-max"]=`<div class="st">قيود العلاقات</div>
+<div class="card"><div class="ch"><div class="ib ibl">⚖️</div><h2>Cardinality Ratio</h2></div>
+<p>الحد الأقصى لعدد الكيانات من كل نوع التي تشارك في instance واحدة من العلاقة.</p>
+<div class="ratio-grid">
+<div class="ratio-card"><div class="ratio-num" style="color:var(--gr)">1:1</div><div class="ratio-label">One-to-One</div><div class="ratio-example">MANAGES — موظف يدير قسماً واحداً، قسم له مدير واحد</div></div>
+<div class="ratio-card"><div class="ratio-num" style="color:var(--ac2)">1:N</div><div class="ratio-label">One-to-Many</div><div class="ratio-example">WORKS_FOR — قسم يضم موظفين كثيرين، موظف في قسم واحد</div></div>
+<div class="ratio-card"><div class="ratio-num" style="color:var(--pu)">M:N</div><div class="ratio-label">Many-to-Many</div><div class="ratio-example">WORKS_ON — موظف يعمل على مشاريع عديدة</div></div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🔒</div><h2>Participation Constraint</h2></div>
+<div class="g2">
+<div class="mc"><div class="mi">⬛⬛</div><div class="mn">Total Participation</div><div class="md">مشاركة إلزامية — خط مزدوج ══</div></div>
+<div class="mc"><div class="mi">──</div><div class="mn">Partial Participation</div><div class="md">مشاركة اختيارية — خط عادي ─</div></div>
+</div>
+<div class="hbg" style="margin-top:14px"><strong>مثال MANAGES:</strong><br>
+• كل قسم يجب أن يكون له مدير → Total Participation لـ DEPARTMENT ══<br>
+• ليس كل موظف يدير قسماً → Partial Participation لـ EMPLOYEE ─</div></div>
+<div class="card"><div class="ch"><div class="ib ibp">📏</div><h2>صيغة (min, max)</h2></div>
+<p>اقرأ الأرقام بجانب الكيان، نظرتك <em>بعيداً</em> عنه نحو العلاقة.</p>
+<table class="mmtbl" style="margin-top:14px">
+<thead><tr><th>العلاقة</th><th>الكيان</th><th>القيد</th><th>المعنى</th></tr></thead>
+<tbody>
+<tr><td>MANAGES</td><td>EMPLOYEE</td><td class="mono">(0,1)</td><td>موظف يدير صفراً أو قسماً واحداً كحد أقصى</td></tr>
+<tr><td>MANAGES</td><td>DEPARTMENT</td><td class="mono">(1,1)</td><td>كل قسم له مدير واحد بالضبط</td></tr>
+<tr><td>WORKS_FOR</td><td>EMPLOYEE</td><td class="mono">(1,1)</td><td>كل موظف ينتمي لقسم واحد بالضبط</td></tr>
+<tr><td>WORKS_FOR</td><td>DEPARTMENT</td><td class="mono">(0,n)</td><td>قسم قد يكون فارغاً أو يضم عدداً غير محدود</td></tr>
+<tr><td>WORKS_ON</td><td>EMPLOYEE</td><td class="mono">(1,n)</td><td>كل موظف يعمل على مشروع واحد على الأقل</td></tr>
+</tbody></table></div>`;
+C["3_COMPANY Database"]=`<div class="st">قاعدة بيانات COMPANY</div>
+<div class="card"><div class="ch"><div class="ib ibl">🏢</div><h2>الكيانات الأربعة</h2></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div style="background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:16px">
+<div style="font-weight:800;color:#fff;margin-bottom:10px">👤 EMPLOYEE</div>
+<div><span class="tag tgo">SSN (PK)</span><span class="tag tbl2">Fname</span><span class="tag tbl2">Lname</span><span class="tag tbl2">BirthDate</span><span class="tag tbl2">Address</span><span class="tag tbl2">Sex</span><span class="tag tbl2">Salary</span></div>
+</div>
+<div style="background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:16px">
+<div style="font-weight:800;color:#fff;margin-bottom:10px">🏛️ DEPARTMENT</div>
+<div><span class="tag tgo">DNumber (PK)</span><span class="tag tbl2">DName</span><span class="tag" style="background:rgba(139,92,246,.15);color:#a78bfa;border:1px solid rgba(139,92,246,.25)">{Locations}</span></div>
+</div>
+<div style="background:var(--sf2);border:1px solid var(--bd);border-radius:12px;padding:16px">
+<div style="font-weight:800;color:#fff;margin-bottom:10px">📋 PROJECT</div>
+<div><span class="tag tgo">PNumber (PK)</span><span class="tag tgo">PName (PK)</span><span class="tag tbl2">PLocation</span></div>
+</div>
+<div style="background:var(--sf2);border:3px double rgba(239,68,68,.4);border-radius:12px;padding:16px;background:rgba(239,68,68,.03)">
+<div style="font-weight:800;color:#fca5a5;margin-bottom:10px">👨‍👩‍👧 DEPENDENT <small style="font-size:10px;color:var(--re)">(Weak)</small></div>
+<div><span class="tag" style="border:1px dashed rgba(239,68,68,.4);color:#fca5a5;background:rgba(239,68,68,.08)">FirstName (partial)</span><span class="tag tbl2">BirthDate</span><span class="tag tbl2">Sex</span><span class="tag tbl2">Relationship</span></div>
+</div>
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🔗</div><h2>العلاقات الست</h2></div>
+<ul class="bl">
+<li><strong>WORKS_FOR</strong> — EMPLOYEE ↔ DEPARTMENT | N:1 | موظف لقسم واحد، قسم يضم موظفين</li>
+<li><strong>MANAGES</strong> — EMPLOYEE ↔ DEPARTMENT | 1:1 | قسم له مدير واحد بالضبط</li>
+<li><strong>CONTROLS</strong> — DEPARTMENT ↔ PROJECT | 1:N | قسم يتحكم بمشاريع، مشروع لقسم واحد</li>
+<li><strong>WORKS_ON</strong> — EMPLOYEE ↔ PROJECT | M:N | خاصية العلاقة: HoursPerWeek</li>
+<li><strong>SUPERVISION</strong> — EMPLOYEE ↔ EMPLOYEE | 1:N | Recursive — مشرف ومرؤوس</li>
+<li><strong>DEPENDENTS_OF</strong> — EMPLOYEE ↔ DEPENDENT | Identifying — DEPENDENT كيان ضعيف</li>
+</ul>
+<div class="hb"><strong>ملاحظة:</strong> MANAGES وWORKS_FOR كلاهما بين EMPLOYEE وDEPARTMENT لكن بمعانٍ مختلفة تماماً. يمكن أن توجد أكثر من علاقة بين نفس الكيانين.</div></div>`;
+C["3_UML وER"]=`<div class="st">UML مقارنة بـ ER — وعلاقات الدرجة العالية</div>
+<div class="card"><div class="ch"><div class="ib ibp">🟣</div><h2>UML Class Diagrams</h2></div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:8px;justify-content:center">
+<div class="uml-class">
+<div class="uml-header">EMPLOYEE</div>
+<div class="uml-body">SSN: String<br>Fname: String<br>Salary: Decimal<br>BirthDate: Date</div>
+<div class="uml-ops">+getSalary()<br>+updateInfo()</div>
+</div>
+<div class="uml-class">
+<div class="uml-header">DEPARTMENT</div>
+<div class="uml-body">DName: String<br>DNumber: Integer<br>Locations: List</div>
+<div class="uml-ops">+getManager()</div>
+</div>
+</div>
+<div class="dv"></div>
+<div class="g2">
+<div><h3>UML مقارنة بـ ER</h3><ul class="bl">
+<li>Classes في UML ≈ Entity Types في ER</li>
+<li>Associations ≈ Relationships</li>
+<li>UML يضيف <strong>Operations/Methods</strong> — غير موجودة في ER الأساسي</li>
+</ul></div>
+<div><h3>علاقات الدرجة العالية</h3><ul class="bl">
+<li>Ternary لا تعادل ثلاث Binary</li>
+<li>SUPPLY(Supplier, Part, Project) — ثلاثية</li>
+<li>القيود أصعب تحديداً كلما زادت الدرجة</li>
+</ul></div>
+</div></div>`;
+C["3_اختبار"]=`<div class="st">اختبر نفسك — الفصل الثالث</div>
+<div class="qq"><div class="qt">١. ما الفرق بين Entity Type وEntity Set؟</div>
+<div class="qo" onclick="ans(this,false,'q3a')"><div class="ol">أ</div>لا فرق — مصطلحان لنفس الشيء</div>
+<div class="qo" onclick="ans(this,true,'q3a')"><div class="ol">ب</div>Entity Type = الوصف المجرد (Schema)، Entity Set = الكيانات الفعلية المخزنة حالياً</div>
+<div class="qo" onclick="ans(this,false,'q3a')"><div class="ol">ج</div>Entity Set أوسع وأشمل دائماً</div>
+<div id="q3a" class="qr">Entity Type مثل تعريف "موظف". Entity Set هو جميع الموظفين الموجودين فعلياً الآن في قاعدة البيانات.</div></div>
+<div class="qq"><div class="qt">٢. لماذا DEPENDENT كيان ضعيف؟</div>
+<div class="qo" onclick="ans(this,false,'q3b')"><div class="ol">أ</div>لأن له خصائص قليلة</div>
+<div class="qo" onclick="ans(this,true,'q3b')"><div class="ol">ب</div>لأنه لا يملك مفتاحاً فريداً — يُعرَّف بـ (FirstName + SSN الموظف)</div>
+<div class="qo" onclick="ans(this,false,'q3b')"><div class="ol">ج</div>لأنه لا يشارك في أي علاقات</div>
+<div id="q3b" class="qr">FirstName وحده غير كافٍ — عدة موظفين قد يكون لهم معالون بنفس الاسم. مفتاح DEPENDENT = {ESSN + Dependent_name}.</div></div>
+<div class="qq"><div class="qt">٣. ما القيد (min,max) الصحيح لمشاركة DEPARTMENT في MANAGES؟</div>
+<div class="qo" onclick="ans(this,false,'q3c')"><div class="ol">أ</div>(0,1) — قسم قد لا يكون له مدير</div>
+<div class="qo" onclick="ans(this,true,'q3c')"><div class="ol">ب</div>(1,1) — كل قسم له مدير واحد بالضبط</div>
+<div class="qo" onclick="ans(this,false,'q3c')"><div class="ol">ج</div>(0,n) — قسم قد يكون له عدة مدراء</div>
+<div id="q3c" class="qr">(1,1) لأن كل قسم يجب أن يكون له مدير واحد — لا يمكن أن يكون بلا مدير (min=1)، ولا يمكن أن يكون له أكثر من مدير (max=1).</div></div>
+<div class="qq"><div class="qt">٤. ما نوع خاصية HoursPerWeek في WORKS_ON؟</div>
+<div class="qo" onclick="ans(this,false,'q3d')"><div class="ol">أ</div>خاصية للكيان EMPLOYEE</div>
+<div class="qo" onclick="ans(this,true,'q3d')"><div class="ol">ب</div>خاصية للعلاقة WORKS_ON — تعتمد على كلٍّ من الموظف والمشروع معاً</div>
+<div class="qo" onclick="ans(this,false,'q3d')"><div class="ol">ج</div>خاصية للكيان PROJECT</div>
+<div id="q3d" class="qr">HoursPerWeek هي خاصية للعلاقة لأن قيمتها تعتمد على الموظف والمشروع معاً. موظف مختلف أو مشروع مختلف يعطي ساعات مختلفة.</div></div>
+<div class="qq"><div class="qt">٥. ما نوع علاقة SUPERVISION؟</div>
+<div class="qo" onclick="ans(this,false,'q3e')"><div class="ol">أ</div>علاقة ثنائية عادية بين نوعين مختلفين</div>
+<div class="qo" onclick="ans(this,true,'q3e')"><div class="ol">ب</div>علاقة عودية (Recursive) — نفس الكيان EMPLOYEE في دورين: Supervisor وSupervisee</div>
+<div class="qo" onclick="ans(this,false,'q3e')"><div class="ol">ج</div>علاقة ثلاثية (Ternary)</div>
+<div id="q3e" class="qr">SUPERVISION هي Recursive Relationship — EMPLOYEE يشارك مرتين. في مخطط ER يجب كتابة أسماء الأدوار (Role Names) لتمييز المشاركتين.</div></div>`;
+C["5_مفاهيم النموذج"]=`<div class="st">النموذج العلائقي</div>
+<div class="card"><div class="ch"><div class="ib ibgo">📊</div><h2>Relation — الجدول</h2></div>
+<p>اقترحه <strong>Dr. E.F. Codd</strong> من IBM عام 1970 — نال جائزة ACM Turing. مبني على نظرية المجموعات (Set Theory).</p>
+<div class="dv"></div>
+<table class="tbl"><thead><tr><th>مصطلح غير رسمي</th><th>مصطلح رسمي</th></tr></thead>
+<tbody>
+<tr><td>Table (جدول)</td><td style="color:var(--ac2)">Relation</td></tr>
+<tr><td>Column Header</td><td style="color:var(--ac2)">Attribute</td></tr>
+<tr><td>All possible column values</td><td style="color:var(--ac2)">Domain</td></tr>
+<tr><td>Row (صف)</td><td style="color:var(--ac2)">Tuple</td></tr>
+<tr><td>Table Definition</td><td style="color:var(--ac2)">Schema of a Relation</td></tr>
+<tr><td>Populated Table</td><td style="color:var(--ac2)">State of the Relation</td></tr>
+</tbody></table></div>
+<div class="card"><div class="ch"><div class="ib ibl">📋</div><h2>خصائص الـ Relation</h2></div>
+<ul class="bl">
+<li><strong>ترتيب الصفوف غير مهم</strong> — مجموعة (Set) لا قائمة مرتبة</li>
+<li><strong>كل قيمة أتومية (Atomic)</strong> — لا قوائم داخل خلية (1NF)</li>
+<li><strong>NULL:</strong> يمثل قيمة مجهولة أو غير متاحة أو غير قابلة للتطبيق</li>
+<li><strong>الإشارة لقيمة:</strong> <code>t[Ai]</code> أو <code>t.Ai</code></li>
+</ul></div>`;
+C["5_التعريفات الرسمية"]=`<div class="st">التعريفات الرسمية</div>
+<div class="card"><div class="ch"><div class="ib ibp">📐</div><h2>Schema, Tuple, Domain, State</h2></div>
+<div class="g2">
+<div>
+<h3>Schema — المخطط</h3>
+<div class="hb"><code>R(A1, A2, ..., An)</code><br>مثال: CUSTOMER(Cust-id, Name, Address, Phone)</div>
+<h3>Tuple — الصف</h3>
+<div class="hb"><code>&lt;632895, "John Smith", "101 Main St", "(404)894-2000"&gt;</code><br>4-tuple: 4 قيم مرتبة</div>
+</div>
+<div>
+<h3>Domain — المجال</h3>
+<div class="hb"><code>dom(Cust-name) = varchar(25)</code><br>تعريف منطقي + نوع بيانات</div>
+<h3>State — الحالة الرسمية</h3>
+<div class="hb"><code>r(R) ⊆ dom(A1) × dom(A2) × ... × dom(An)</code><br>= {t1, t2, ..., tn}</div>
+</div>
+</div></div>`;
+C["5_Key Constraints"]=`<div class="st">Key Constraints — قيود المفاتيح</div>
+<div class="card"><div class="ch"><div class="ib ibgo">🔑</div><h2>أنواع المفاتيح</h2></div>
+<ul class="bl">
+<li><strong>Superkey:</strong> أي مجموعة خصائص تضمن تفرّد كل tuple</li>
+<li><strong>Key (Candidate Key):</strong> Superkey أصغري — حذف أي خاصية يُفقده التفرّد</li>
+<li><strong>Primary Key:</strong> المفتاح المختار رسمياً — يُشار له بخط تحته</li>
+</ul>
+<div class="hb"><strong>مثال CAR:</strong><br>
+Key1 = {State, Reg#} | Key2 = {SerialNo (VIN)}<br>
+{SerialNo, Make} هو Superkey لكن ليس Key لأن {SerialNo} وحده يكفي.</div></div>`;
+C["5_قيود السلامة"]=`<div class="st">قيود السلامة</div>
+<div class="card"><div class="ch"><div class="ib ibg">🛡️</div><h2>ثلاثة أنواع رئيسية</h2></div>
+<div class="g3">
+<div class="mc"><div class="mi">🔑</div><div class="mn">Entity Integrity</div><div class="md">Primary Key لا يمكن أن يكون NULL أبداً</div><div class="me">t[PK] ≠ null لكل tuple</div></div>
+<div class="mc"><div class="mi">🔗</div><div class="mn">Referential Integrity</div><div class="md">FK يشير لـ PK موجود أو يكون NULL</div><div class="me">FK في R1 → PK في R2</div></div>
+<div class="mc"><div class="mi">📋</div><div class="mn">Domain Constraint</div><div class="md">كل قيمة تنتمي لمجال خاصيتها</div><div class="me">Age ∈ integers</div></div>
+</div>
+<div class="dv"></div>
+<h3>أنواع القيود بشكل عام</h3>
+<ul class="bl">
+<li><strong>Inherent/Implicit:</strong> مبنية في النموذج — لا قوائم كقيمة في خلية</li>
+<li><strong>Schema-based/Explicit:</strong> تُعبّر عنها في المخطط — Key, FK, NOT NULL</li>
+<li><strong>Application-based/Semantic:</strong> خارج نطاق النموذج — تُفرض بالبرامج أو Triggers</li>
+</ul></div>`;
+C["5_عمليات التحديث"]=`<div class="st">Update Operations</div>
+<div class="card"><div class="ch"><div class="ib ibg">➕</div><h2>INSERT — ماذا قد ينتهك؟</h2></div>
+<ul class="bl">
+<li><strong>Domain constraint:</strong> قيمة من نوع خاطئ أو خارج المجال</li>
+<li><strong>Key constraint:</strong> قيمة PK موجودة مسبقاً</li>
+<li><strong>Referential integrity:</strong> FK يشير لـ PK غير موجود</li>
+<li><strong>Entity integrity:</strong> PK = NULL</li>
+</ul></div>
+<div class="card"><div class="ch"><div class="ib ibr">🗑️</div><h2>DELETE وخيارات التعامل</h2></div>
+<p>قد ينتهك <strong>Referential integrity فقط</strong> — إذا كان PK الصف المحذوف مرجوعاً إليه.</p>
+<div class="hb">
+<strong>الخيارات:</strong><br>
+• <strong>RESTRICT:</strong> رفض الحذف تماماً<br>
+• <strong>CASCADE:</strong> حذف تلقائي لكل الصفوف المرتبطة<br>
+• <strong>SET NULL:</strong> جعل FK = NULL في الصفوف المرتبطة
+</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">✏️</div><h2>UPDATE — حسب نوع الخاصية</h2></div>
+<ul class="bl">
+<li><strong>تحديث PK:</strong> مثل DELETE ثم INSERT — نفس الخيارات</li>
+<li><strong>تحديث FK:</strong> قد ينتهك Referential integrity</li>
+<li><strong>تحديث خاصية عادية:</strong> قد ينتهك Domain constraint فقط</li>
+</ul></div>`;
+C["5_اختبار"]=`<div class="st">اختبر نفسك — الفصل الخامس</div>
+<div class="qq"><div class="qt">١. ما الفرق بين Superkey وKey؟</div>
+<div class="qo" onclick="ans(this,false,'q5a')"><div class="ol">أ</div>لا فرق</div>
+<div class="qo" onclick="ans(this,true,'q5a')"><div class="ol">ب</div>Key هو Superkey أصغري — حذف أي خاصية منه يُفقده التفرّد</div>
+<div class="qo" onclick="ans(this,false,'q5a')"><div class="ol">ج</div>Superkey دائماً أصغر من Key</div>
+<div id="q5a" class="qr">كل Key هو Superkey، لكن ليس العكس. {SerialNo, Make} هو Superkey لكن ليس Key لأن {SerialNo} وحده يكفي.</div></div>
+<div class="qq"><div class="qt">٢. ما الذي يضمنه Entity Integrity Constraint؟</div>
+<div class="qo" onclick="ans(this,false,'q5b')"><div class="ol">أ</div>أن الـ FK لا يكون NULL</div>
+<div class="qo" onclick="ans(this,true,'q5b')"><div class="ol">ب</div>أن الـ Primary Key لا يكون NULL أبداً في أي tuple</div>
+<div class="qo" onclick="ans(this,false,'q5b')"><div class="ol">ج</div>أن كل قيمة تنتمي لمجالها</div>
+<div id="q5b" class="qr">Entity Integrity: PK لا يمكن أن يكون NULL لأنه يُستخدم لتحديد هوية كل tuple بشكل فريد.</div></div>
+<div class="qq"><div class="qt">٣. ما الذي يحدث عند DELETE مع CASCADE؟</div>
+<div class="qo" onclick="ans(this,false,'q5c')"><div class="ol">أ</div>يُرفض الحذف</div>
+<div class="qo" onclick="ans(this,true,'q5c')"><div class="ol">ب</div>يُحذف الصف + تُحذف تلقائياً كل الصفوف المرتبطة به عبر FK</div>
+<div class="qo" onclick="ans(this,false,'q5c')"><div class="ol">ج</div>يصبح FK = NULL في الصفوف المرتبطة</div>
+<div id="q5c" class="qr">CASCADE يُسلسل الحذف — يحذف الصف الأصلي وكل الصفوف في جداول أخرى تشير إليه عبر FK.</div></div>`;
+C["6_مقدمة SQL"]=`<div class="st">مقدمة SQL</div>
+<div class="card"><div class="ch"><div class="ib ibp">💻</div><h2>ما هي SQL؟</h2></div>
+<p>SQL (Structured Query Language) اللغة المعيارية لإدارة قواعد البيانات العلائقية. أصلها "SEQUEL" من IBM.</p>
+<div class="g2">
+<div><h3>مكونات SQL</h3><ul class="bl">
+<li><strong>DDL:</strong> CREATE, ALTER, DROP</li>
+<li><strong>DML:</strong> SELECT, INSERT, UPDATE, DELETE</li>
+<li><strong>DCL:</strong> GRANT, REVOKE</li>
+<li><strong>TCL:</strong> COMMIT, ROLLBACK</li>
+</ul></div>
+<div><h3>معايير SQL</h3><ul class="bl">
+<li>SQL-86 / SQL-92 (SQL-2)</li>
+<li>SQL-1999 (SQL-3) — الحالي</li>
+<li>SQL-2006 — XML features</li>
+<li>SQL-2008 — OO features</li>
+</ul></div>
+</div></div>`;
+C["6_أنواع البيانات"]=`<div class="st">أنواع البيانات في SQL</div>
+<div class="card"><div class="ch"><div class="ib ibgo">📋</div><h2>Basic Data Types</h2></div>
+<div class="g2">
+<div>
+<h3>الأعداد</h3><ul class="bl">
+<li><code>INTEGER</code> / <code>INT</code> / <code>SMALLINT</code></li>
+<li><code>FLOAT</code> / <code>REAL</code> / <code>DOUBLE PRECISION</code></li>
+<li><code>DECIMAL(p,s)</code> — دقة عالية</li>
+</ul>
+<h3>التواريخ</h3><ul class="bl">
+<li><code>DATE</code> — YYYY-MM-DD</li>
+<li><code>TIME</code></li>
+<li><code>TIMESTAMP</code></li>
+<li><code>INTERVAL</code> — فترة زمنية</li>
+</ul>
+</div>
+<div>
+<h3>النصوص</h3><ul class="bl">
+<li><code>CHAR(n)</code> — ثابت الطول n</li>
+<li><code>VARCHAR(n)</code> — متغير حتى n</li>
+<li><code>BOOLEAN</code> — TRUE/FALSE/NULL</li>
+<li><code>BIT(n)</code> / <code>BIT VARYING(n)</code></li>
+</ul>
+<h3>Domain / Type</h3><ul class="bl">
+<li><code>CREATE DOMAIN SSN_TYPE AS CHAR(9);</code></li>
+<li><code>CREATE TYPE</code> للتطبيقات OO</li>
+</ul>
+</div>
+</div></div>`;
+C["6_CREATE TABLE"]=`<div class="st">CREATE TABLE وتحديد القيود</div>
+<div class="card"><div class="ch"><div class="ib ibl">🏗️</div><h2>بناء الجداول</h2></div>
+<div class="sql"><span class="kw">CREATE TABLE</span> EMPLOYEE (
+  Fname     <span class="kw">VARCHAR</span>(15)  <span class="kw">NOT NULL</span>,
+  Lname     <span class="kw">VARCHAR</span>(15)  <span class="kw">NOT NULL</span>,
+  Ssn       <span class="kw">CHAR</span>(9)      <span class="kw">NOT NULL</span>,
+  Bdate     <span class="kw">DATE</span>,
+  Salary    <span class="kw">DECIMAL</span>(10,2),
+  Dno       <span class="kw">INT</span>          <span class="kw">NOT NULL DEFAULT</span> 1,
+  <span class="kw">PRIMARY KEY</span> (Ssn),
+  <span class="kw">FOREIGN KEY</span> (Dno) <span class="kw">REFERENCES</span> DEPARTMENT(Dnumber)
+    <span class="kw">ON DELETE SET DEFAULT ON UPDATE CASCADE</span>,
+  <span class="kw">CHECK</span> (Dno > 0)
+);</div>
+<div class="dv"></div>
+<h3>خيارات Referential Triggered Action</h3>
+<ul class="bl">
+<li><strong>RESTRICT (default):</strong> رفض العملية إذا كان هناك انتهاك</li>
+<li><strong>CASCADE:</strong> تطبيق التغيير تلقائياً على الصفوف المرتبطة</li>
+<li><strong>SET NULL:</strong> جعل FK = NULL في الصفوف المرتبطة</li>
+<li><strong>SET DEFAULT:</strong> وضع القيمة الافتراضية للـ FK</li>
+</ul></div>`;
+C["6_SELECT وWHERE"]=`<div class="st">SELECT وWHERE</div>
+<div class="card"><div class="ch"><div class="ib ibg">🔍</div><h2>البنية الأساسية</h2></div>
+<div class="sql"><span class="kw">SELECT</span>   Fname, Lname, Salary * 1.1 <span class="kw">AS</span> NewSalary
+<span class="kw">FROM</span>     EMPLOYEE
+<span class="kw">WHERE</span>    Dno = 5 <span class="kw">AND</span> Salary <span class="kw">BETWEEN</span> 30000 <span class="kw">AND</span> 60000
+<span class="kw">ORDER BY</span> Lname <span class="kw">ASC</span>;</div>
+<div class="dv"></div>
+<div class="g2">
+<div><h3>مزايا SELECT</h3><ul class="bl">
+<li><code>DISTINCT</code> — حذف التكرار</li>
+<li><code>*</code> — جلب كل الخصائص</li>
+<li><code>AS</code> — إعادة تسمية</li>
+<li>عمليات حسابية: <code>+ - * /</code></li>
+</ul></div>
+<div><h3>نمط البحث النصي</h3><ul class="bl">
+<li><code>LIKE '%Houston%'</code></li>
+<li><code>%</code> — أي عدد من الحروف</li>
+<li><code>_</code> — حرف واحد بالضبط</li>
+<li><code>BETWEEN x AND y</code></li>
+</ul></div>
+</div>
+<div class="sql" style="margin-top:14px"><span class="cm">-- Aliasing للعلاقة العودية (موظف ومشرفه)</span>
+<span class="kw">SELECT</span>  E.Fname, E.Lname, S.Fname <span class="kw">AS</span> Supervisor
+<span class="kw">FROM</span>    EMPLOYEE <span class="kw">AS</span> E, EMPLOYEE <span class="kw">AS</span> S
+<span class="kw">WHERE</span>   E.Super_ssn = S.Ssn;</div></div>
+<div class="card"><div class="ch"><div class="ib ibp">🔀</div><h2>Set Operations</h2></div>
+<ul class="bl">
+<li><code>UNION</code> — اتحاد بدون تكرار</li>
+<li><code>UNION ALL</code> — اتحاد مع التكرار</li>
+<li><code>EXCEPT</code> — الفرق</li>
+<li><code>INTERSECT</code> — التقاطع</li>
+</ul></div>`;
+C["6_DML"]=`<div class="st">INSERT, UPDATE, DELETE</div>
+<div class="card"><div class="ch"><div class="ib ibg">➕</div><h2>INSERT</h2></div>
+<div class="sql"><span class="kw">INSERT INTO</span> EMPLOYEE (Fname, Lname, Ssn, Dno)
+<span class="kw">VALUES</span> (<span class="ss">'Ahmad'</span>, <span class="ss">'Ali'</span>, <span class="ss">'123456789'</span>, 5);</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">✏️</div><h2>UPDATE</h2></div>
+<div class="sql"><span class="cm">-- زيادة راتب موظفي قسم Research بـ 10%</span>
+<span class="kw">UPDATE</span> EMPLOYEE
+<span class="kw">SET</span>    Salary = Salary * 1.1
+<span class="kw">WHERE</span>  Dno <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> Dnumber <span class="kw">FROM</span> DEPARTMENT
+  <span class="kw">WHERE</span>  Dname = <span class="ss">'Research'</span>
+);</div></div>
+<div class="card"><div class="ch"><div class="ib ibr">🗑️</div><h2>DELETE</h2></div>
+<div class="sql"><span class="kw">DELETE FROM</span> EMPLOYEE
+<span class="kw">WHERE</span>       Ssn = <span class="ss">'123456789'</span>;
+<span class="cm">-- بدون WHERE = حذف كل الصفوف</span></div></div>`;
+C["6_اختبار"]=`<div class="st">اختبر نفسك — الفصل السادس</div>
+<div class="qq"><div class="qt">١. ما الفرق بين CHAR(n) وVARCHAR(n)؟</div>
+<div class="qo" onclick="ans(this,false,'q6a')"><div class="ol">أ</div>لا فرق</div>
+<div class="qo" onclick="ans(this,true,'q6a')"><div class="ol">ب</div>CHAR يخزن دائماً n حرفاً، VARCHAR يخزن الطول الفعلي بحد أقصى n</div>
+<div class="qo" onclick="ans(this,false,'q6a')"><div class="ol">ج</div>VARCHAR أسرع دائماً</div>
+<div id="q6a" class="qr">CHAR(9) يخزن دائماً 9 أحرف. VARCHAR(50) يخزن الطول الفعلي — أوفر في المساحة.</div></div>
+<div class="qq"><div class="qt">٢. ما تأثير ON DELETE CASCADE؟</div>
+<div class="qo" onclick="ans(this,false,'q6b')"><div class="ol">أ</div>يرفض الحذف</div>
+<div class="qo" onclick="ans(this,true,'q6b')"><div class="ol">ب</div>يحذف الصف الأصلي وتُحذف تلقائياً كل الصفوف المرتبطة في الجداول الأخرى</div>
+<div class="qo" onclick="ans(this,false,'q6b')"><div class="ol">ج</div>يجعل FK = NULL</div>
+<div id="q6b" class="qr">CASCADE يُسلسل الحذف — حذف قسم يُحذف معه تلقائياً كل الموظفين المنتمين إليه.</div></div>
+<div class="qq"><div class="qt">٣. ماذا يفعل DISTINCT في SELECT؟</div>
+<div class="qo" onclick="ans(this,true,'q6c')"><div class="ol">أ</div>يزيل الصفوف المكررة من النتيجة — يجعلها Set بدلاً من Multiset</div>
+<div class="qo" onclick="ans(this,false,'q6c')"><div class="ol">ب</div>يرتب النتائج تصاعدياً</div>
+<div class="qo" onclick="ans(this,false,'q6c')"><div class="ol">ج</div>يحدد أعمدة معينة فقط</div>
+<div id="q6c" class="qr">SQL افتراضياً يُعيد كل الصفوف حتى المكررة. DISTINCT يجعل النتيجة Set بلا تكرار.</div></div>`;
+C["7_NULL وThree-Logic"]=`<div class="st">NULL والمنطق الثلاثي</div>
+<div class="card"><div class="ch"><div class="ib ibr">❓</div><h2>معاني NULL</h2></div>
+<ul class="bl">
+<li><strong>Unknown value:</strong> القيمة مجهولة</li>
+<li><strong>Unavailable/Withheld:</strong> قيمة موجودة لكن محجوبة</li>
+<li><strong>Not applicable:</strong> الخاصية لا تنطبق على هذا الكيان</li>
+</ul>
+<div class="hb">SQL يستخدم منطقاً ثلاثياً: <strong>TRUE, FALSE, UNKNOWN</strong><br>
+مقارنة NULL = NULL تُجنَّب — استخدم <code>IS NULL</code> أو <code>IS NOT NULL</code></div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">📊</div><h2>Three-Valued Logic</h2></div>
+<table class="tbl" style="text-align:center">
+<thead><tr><th>AND</th><th style="color:var(--gr)">TRUE</th><th style="color:var(--go)">UNKNOWN</th><th style="color:var(--re)">FALSE</th></tr></thead>
+<tbody>
+<tr><td style="color:var(--gr);font-weight:700">TRUE</td><td style="color:var(--gr)">TRUE</td><td style="color:var(--go)">UNKNOWN</td><td style="color:var(--re)">FALSE</td></tr>
+<tr><td style="color:var(--go);font-weight:700">UNKNOWN</td><td style="color:var(--go)">UNKNOWN</td><td style="color:var(--go)">UNKNOWN</td><td style="color:var(--re)">FALSE</td></tr>
+<tr><td style="color:var(--re);font-weight:700">FALSE</td><td style="color:var(--re)">FALSE</td><td style="color:var(--re)">FALSE</td><td style="color:var(--re)">FALSE</td></tr>
+</tbody></table></div>`;
+C["7_Nested Queries"]=`<div class="st">Nested Queries</div>
+<div class="card"><div class="ch"><div class="ib ibl">🔄</div><h2>IN و EXISTS</h2></div>
+<div class="sql"><span class="cm">-- IN: هل القيمة في المجموعة؟</span>
+<span class="kw">SELECT</span> Fname, Lname <span class="kw">FROM</span> EMPLOYEE
+<span class="kw">WHERE</span>  Dno <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> Dnumber <span class="kw">FROM</span> DEPARTMENT
+  <span class="kw">WHERE</span>  Dname = <span class="ss">'Research'</span>
+);</div>
+<div class="sql"><span class="cm">-- EXISTS: هل النتيجة غير فارغة؟</span>
+<span class="kw">SELECT</span> Fname, Lname <span class="kw">FROM</span> EMPLOYEE
+<span class="kw">WHERE</span>  <span class="fn">EXISTS</span> (
+  <span class="kw">SELECT</span> * <span class="kw">FROM</span> DEPENDENT
+  <span class="kw">WHERE</span>  Ssn = Essn
+);</div>
+<div class="dv"></div>
+<ul class="bl">
+<li><code>= ANY / IN</code> — مساوٍ لأي قيمة في المجموعة</li>
+<li><code>&gt; ALL</code> — أكبر من كل القيم</li>
+<li><code>NOT EXISTS</code> — لا توجد نتائج — يُحاكي Universal Quantifier</li>
+</ul></div>`;
+C["7_JOINs"]=`<div class="st">أنواع الـ JOIN</div>
+<div class="card"><div class="ch"><div class="ib ibp">🔀</div><h2>أنواع JOIN</h2></div>
+<div class="g4">
+<div class="mc"><div class="mn">INNER JOIN</div><div class="md">الصفوف المتطابقة فقط في كلا الجدولين</div></div>
+<div class="mc"><div class="mn">LEFT OUTER JOIN</div><div class="md">كل صفوف الأيسر + NULL لليمين إذا لا تطابق</div></div>
+<div class="mc"><div class="mn">RIGHT OUTER JOIN</div><div class="md">كل صفوف الأيمن + NULL لليسار</div></div>
+<div class="mc"><div class="mn">FULL OUTER JOIN</div><div class="md">LEFT + RIGHT معاً</div></div>
+<div class="mc"><div class="mn">NATURAL JOIN</div><div class="md">JOIN ضمني على الخصائص المشتركة بنفس الاسم</div></div>
+</div>
+<div class="sql" style="margin-top:16px"><span class="cm">-- كل الموظفين مع أسماء مشرفيهم (حتى من لا مشرف له)</span>
+<span class="kw">SELECT</span>   E.Lname <span class="kw">AS</span> Employee, S.Lname <span class="kw">AS</span> Supervisor
+<span class="kw">FROM</span>     EMPLOYEE <span class="kw">AS</span> E
+<span class="kw">LEFT OUTER JOIN</span> EMPLOYEE <span class="kw">AS</span> S
+  <span class="kw">ON</span> E.Super_ssn = S.Ssn;</div></div>`;
+C["7_Aggregate وGROUP BY"]=`<div class="st">Aggregate Functions وGROUP BY</div>
+<div class="card"><div class="ch"><div class="ib ibgo">📊</div><h2>الدوال التجميعية + GROUP BY</h2></div>
+<div class="g2">
+<div><h3>الدوال</h3><ul class="bl">
+<li><code>COUNT(*)</code> — عدد الصفوف</li>
+<li><code>SUM(col)</code> — مجموع القيم</li>
+<li><code>AVG(col)</code> — المتوسط</li>
+<li><code>MAX(col)</code> — الحد الأقصى</li>
+<li><code>MIN(col)</code> — الحد الأدنى</li>
+</ul></div>
+<div><h3>قواعد مهمة</h3><ul class="bl">
+<li>NULL يُتجاهل في الدوال التجميعية</li>
+<li><code>WHERE</code> تُصفي الصفوف قبل التجميع</li>
+<li><code>HAVING</code> تُصفي المجموعات بعد GROUP BY</li>
+<li>خاصية GROUP BY يجب أن تظهر في SELECT</li>
+</ul></div>
+</div>
+<div class="sql" style="margin-top:14px"><span class="cm">-- أقسام بأكثر من 5 موظفين</span>
+<span class="kw">SELECT</span>   Dno, <span class="fn">COUNT</span>(*), <span class="fn">AVG</span>(Salary)
+<span class="kw">FROM</span>     EMPLOYEE
+<span class="kw">GROUP BY</span> Dno
+<span class="kw">HAVING</span>   <span class="fn">COUNT</span>(*) > 5;
+
+<span class="cm">-- WITH: جدول مؤقت داخل الاستعلام</span>
+<span class="kw">WITH</span> BigDepts (Dno) <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> Dno <span class="kw">FROM</span> EMPLOYEE
+  <span class="kw">GROUP BY</span> Dno <span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > 5
+)
+<span class="kw">SELECT</span> Dno, <span class="fn">COUNT</span>(*) <span class="kw">FROM</span> EMPLOYEE
+<span class="kw">WHERE</span>  Salary > 40000 <span class="kw">AND</span> Dno <span class="kw">IN</span> BigDepts
+<span class="kw">GROUP BY</span> Dno;</div></div>`;
+C["7_Views وTriggers"]=`<div class="st">Views وTriggers وSchema Modification</div>
+<div class="card"><div class="ch"><div class="ib ibc">👁️</div><h2>CREATE VIEW</h2></div>
+<p>View = جدول افتراضي مشتق — دائماً محدَّث تلقائياً.</p>
+<div class="sql"><span class="kw">CREATE VIEW</span> DEPT5EMP <span class="kw">AS</span>
+  <span class="kw">SELECT</span> * <span class="kw">FROM</span> EMPLOYEE <span class="kw">WHERE</span> Dno = 5;
+
+<span class="kw">SELECT</span> Fname, Salary <span class="kw">FROM</span> DEPT5EMP;
+<span class="kw">DROP VIEW</span> DEPT5EMP;</div>
+<div class="dv"></div>
+<h3>استراتيجيات التنفيذ</h3>
+<ul class="bl">
+<li><strong>Query Modification:</strong> تعديل الاستعلام وتنفيذه على الجداول الأصلية</li>
+<li><strong>View Materialization:</strong> جدول مؤقت فعلي — يحتاج تحديثاً (immediate/lazy/periodic)</li>
+</ul></div>
+<div class="card"><div class="ch"><div class="ib ibr">⚡</div><h2>CREATE TRIGGER</h2></div>
+<div class="hb"><strong>مكونات الـ Trigger:</strong><br>
+• Event: ما يُطلقه (BEFORE/AFTER INSERT/UPDATE/DELETE)<br>
+• Condition: شرط WHEN<br>
+• Action: ما يُنفَّذ تلقائياً</div>
+<div class="sql"><span class="kw">CREATE TRIGGER</span> SALARY_VIOLATION
+<span class="kw">BEFORE INSERT OR UPDATE OF</span> Salary <span class="kw">ON</span> EMPLOYEE
+<span class="kw">FOR EACH ROW</span>
+<span class="kw">WHEN</span> (NEW.Salary > (
+  <span class="kw">SELECT</span> Salary <span class="kw">FROM</span> EMPLOYEE
+  <span class="kw">WHERE</span>  Ssn = NEW.Supervisor_Ssn))
+<span class="fn">INFORM_SUPERVISOR</span>(NEW.Supervisor_Ssn, NEW.Ssn);</div></div>
+<div class="card"><div class="ch"><div class="ib ibgo">🔧</div><h2>ALTER TABLE وDROP</h2></div>
+<div class="sql"><span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">ADD COLUMN</span> Job <span class="kw">VARCHAR</span>(12);
+<span class="kw">ALTER TABLE</span> EMPLOYEE <span class="kw">DROP COLUMN</span> Address <span class="kw">CASCADE</span>;
+<span class="kw">DROP SCHEMA</span> COMPANY <span class="kw">CASCADE</span>;</div></div>`;
+C["7_اختبار"]=`<div class="st">اختبر نفسك — الفصل السابع</div>
+<div class="qq"><div class="qt">١. ما الفرق بين WHERE وHAVING؟</div>
+<div class="qo" onclick="ans(this,false,'q7a')"><div class="ol">أ</div>لا فرق</div>
+<div class="qo" onclick="ans(this,true,'q7a')"><div class="ol">ب</div>WHERE يُصفي الصفوف قبل GROUP BY، HAVING يُصفي المجموعات بعد GROUP BY</div>
+<div class="qo" onclick="ans(this,false,'q7a')"><div class="ol">ج</div>HAVING يُصفي الصفوف</div>
+<div id="q7a" class="qr">WHERE يعمل tuple by tuple قبل أي تجميع. HAVING يعمل على مجموعات كاملة بعد GROUP BY.</div></div>
+<div class="qq"><div class="qt">٢. ما الفرق بين INNER JOIN وLEFT OUTER JOIN؟</div>
+<div class="qo" onclick="ans(this,false,'q7b')"><div class="ol">أ</div>لا فرق</div>
+<div class="qo" onclick="ans(this,true,'q7b')"><div class="ol">ب</div>INNER = الصفوف المتطابقة فقط، LEFT = كل صفوف الأيسر + NULL لليمين إذا لا تطابق</div>
+<div class="qo" onclick="ans(this,false,'q7b')"><div class="ol">ج</div>INNER أبطأ دائماً</div>
+<div id="q7b" class="qr">LEFT OUTER JOIN يُعيد كل صفوف الجدول الأيسر — بدون تطابق يضع NULL لأعمدة اليمين.</div></div>
+<div class="qq"><div class="qt">٣. ما مكونات الـ Trigger؟</div>
+<div class="qo" onclick="ans(this,false,'q7c')"><div class="ol">أ</div>Query، Result، Action</div>
+<div class="qo" onclick="ans(this,true,'q7c')"><div class="ol">ب</div>Event (الحدث) + Condition (الشرط) + Action (الإجراء)</div>
+<div class="qo" onclick="ans(this,false,'q7c')"><div class="ol">ج</div>Table، View، Index</div>
+<div id="q7c" class="qr">الـ Trigger يتكون من: Event = ما يُطلقه (INSERT/UPDATE/DELETE)، Condition = شرط WHEN، Action = ما يُنفَّذ تلقائياً.</div></div>`;
+C["9_نظرة عامة"]=`<div class="st">نظرة عامة — ER to Relational Mapping</div>
+<div class="card"><div class="ch"><div class="ib ibc">🗺️</div><h2>ما هو ER-to-Relational Mapping؟</h2></div>
+<p>عملية <strong>تحويل مخطط ER المفاهيمي</strong> إلى مخطط علائقي فعلي (جداول) قابل للتنفيذ في RDBMS.</p>
+<div class="hb"><strong>أهداف عملية التحويل:</strong><br>
+• Preserve all information: الحفاظ على كل الخصائص<br>
+• Maintain constraints: بقدر ما يسمح النموذج العلائقي<br>
+• Minimize null values: تجنب NULL غير الضروري</div>
+<div class="dv"></div>
+<div class="g3">
+<div class="mc"><div class="mi">1️⃣</div><div class="mn">Strong Entities</div><div class="md">كيانات قوية → جداول</div></div>
+<div class="mc"><div class="mi">2️⃣</div><div class="mn">Weak Entities</div><div class="md">كيانات ضعيفة → جداول مع FK</div></div>
+<div class="mc"><div class="mi">3️⃣</div><div class="mn">1:1 Relations</div><div class="md">FK في الجدول بـ Total Participation</div></div>
+<div class="mc"><div class="mi">4️⃣</div><div class="mn">1:N Relations</div><div class="md">FK في جانب N</div></div>
+<div class="mc"><div class="mi">5️⃣</div><div class="mn">M:N Relations</div><div class="md">جدول Junction جديد</div></div>
+<div class="mc"><div class="mi">6️⃣</div><div class="mn">Multi-valued</div><div class="md">جدول جديد لكل خاصية</div></div>
+</div></div>`;
+C["9_الخطوات 1-3"]=`<div class="st">الخطوات 1 إلى 3</div>
+<div class="step"><div class="sn">1</div><div class="sc">
+<div class="st2">Mapping Regular Entity Types</div>
+<div class="sd">لكل كيان قوي E، أنشئ جدولاً R بكل خصائصه البسيطة. اختر أحد مفاتيحه PK.</div>
+<div class="se">EMPLOYEE(SSN, Fname, Lname, Bdate, Address, Sex, Salary)<br>DEPARTMENT(Dnumber, Dname)<br>PROJECT(Pnumber, Pname, Plocation)</div>
+</div></div>
+<div class="step"><div class="sn">2</div><div class="sc">
+<div class="st2">Mapping Weak Entity Types</div>
+<div class="sd">لكل كيان ضعيف W بمالك E، أنشئ جدولاً R + PK المالك كـ FK. المفتاح = {PK المالك + Partial Key}.</div>
+<div class="se">DEPENDENT(ESSN, Dependent_name, Sex, Bdate, Relationship)<br>PK = {ESSN, Dependent_name}<br>FK: ESSN → EMPLOYEE.SSN</div>
+</div></div>
+<div class="step"><div class="sn">3</div><div class="sc">
+<div class="st2">Mapping Binary 1:1 Relationships — ثلاثة خيارات</div>
+<div class="sd">الخيار الأفضل: FK في الجدول ذو Total Participation.</div>
+<div class="se">Option 1 (الأفضل): FK في الجدول بـ Total Participation<br>→ MANAGES: أضف Mgr_ssn وMgr_start_date في DEPARTMENT<br><br>Option 2: دمج الكيانين في جدول واحد (إذا كلاهما Total)<br><br>Option 3: جدول علاقة منفصل (نادر)</div>
+</div></div>`;
+C["9_الخطوات 4-7"]=`<div class="st">الخطوات 4 إلى 7</div>
+<div class="step"><div class="sn">4</div><div class="sc">
+<div class="st2">Mapping Binary 1:N Relationships</div>
+<div class="sd">أضف PK الجانب 1 كـ FK في جدول الجانب N. أضف أي خصائص للعلاقة في جدول الـ N.</div>
+<div class="se">WORKS_FOR: أضف DNO (FK → DEPARTMENT.Dnumber) في EMPLOYEE<br>CONTROLS: أضف Dnum (FK → DEPARTMENT) في PROJECT<br>SUPERVISION: أضف Super_ssn (FK → EMPLOYEE.SSN) في EMPLOYEE</div>
+</div></div>
+<div class="step"><div class="sn">5</div><div class="sc">
+<div class="st2">Mapping Binary M:N Relationships</div>
+<div class="sd">أنشئ جدول Junction جديد يحتوي PK كلا الكيانين كـ FKs. مجموعهما = PK. أضف خصائص العلاقة.</div>
+<div class="se">WORKS_ON(ESSN, PNO, Hours)<br>PK = {ESSN, PNO}<br>FK: ESSN → EMPLOYEE.SSN | PNO → PROJECT.Pnumber<br>Hours = خاصية العلاقة</div>
+</div></div>
+<div class="step"><div class="sn">6</div><div class="sc">
+<div class="st2">Mapping Multivalued Attributes</div>
+<div class="sd">لكل خاصية متعددة القيم A، أنشئ جدولاً جديداً: A + PK الكيان كـ FK. PK = {A + FK}.</div>
+<div class="se">DEPT_LOCATIONS(Dnumber, Dlocation)<br>PK = {Dnumber, Dlocation}<br>FK: Dnumber → DEPARTMENT.Dnumber</div>
+</div></div>
+<div class="step"><div class="sn">7</div><div class="sc">
+<div class="st2">Mapping N-ary Relationships</div>
+<div class="sd">أنشئ جدول علاقة جديد يحتوي PK كل الكيانات كـ FKs. مجموعهم = PK + خصائص العلاقة.</div>
+<div class="se">SUPPLY(Sname, PartNo, ProjName)<br>PK = {Sname, PartNo, ProjName}</div>
+</div></div>`;
+C["9_مثال COMPANY"]=`<div class="st">نتيجة تحويل COMPANY كاملاً</div>
+<div class="card"><div class="ch"><div class="ib ibc">🏢</div><h2>الجداول الستة بعد التحويل</h2></div>
+<ul class="bl">
+<li><strong>EMPLOYEE</strong>(SSN, Fname, Minit, Lname, Bdate, Address, Sex, Salary, Super_ssn→EMPLOYEE.SSN, Dno→DEPARTMENT.Dnumber)</li>
+<li><strong>DEPARTMENT</strong>(Dnumber, Dname, Mgr_ssn→EMPLOYEE.SSN, Mgr_start_date)</li>
+<li><strong>DEPT_LOCATIONS</strong>(Dnumber→DEPARTMENT.Dnumber, Dlocation) — من Multi-valued</li>
+<li><strong>PROJECT</strong>(Pnumber, Pname, Plocation, Dnum→DEPARTMENT.Dnumber)</li>
+<li><strong>WORKS_ON</strong>(Essn→EMPLOYEE.SSN, Pno→PROJECT.Pnumber, Hours) — من M:N</li>
+<li><strong>DEPENDENT</strong>(Essn→EMPLOYEE.SSN, Dependent_name, Sex, Bdate, Relationship) — Weak Entity</li>
+</ul></div>
+<div class="card"><div class="ch"><div class="ib ibgo">💡</div><h2>أسباب الاختيارات</h2></div>
+<ul class="bl">
+<li><strong>MANAGES (1:1):</strong> FK في DEPARTMENT لأن مشاركتها Total (كل قسم يجب أن يكون له مدير)</li>
+<li><strong>WORKS_FOR (N:1):</strong> FK (Dno) في EMPLOYEE لأنه الجانب N</li>
+<li><strong>SUPERVISION (1:N Recursive):</strong> Super_ssn في EMPLOYEE يشير لنفس الجدول</li>
+<li><strong>WORKS_ON (M:N):</strong> جدول وسيط ضروري — لا يمكن تجنبه</li>
+<li><strong>Locations (Multi-valued):</strong> DEPT_LOCATIONS — العلائقي لا يدعم قوائم كقيمة</li>
+</ul></div>`;
+C["9_ملخص الجدول"]=`<div class="st">ملخص جدول التحويل الكامل</div>
+<div class="card"><div class="ch"><div class="ib ibc">📋</div><h2>قواعد التحويل</h2></div>
+<table class="tbl">
+<thead><tr><th>عنصر ER</th><th>النتيجة في Relational</th><th>المفتاح</th></tr></thead>
+<tbody>
+<tr><td>Strong Entity</td><td style="color:#94a3b8">جدول جديد بخصائصه البسيطة</td><td style="color:var(--ac2)">PK من مفاتيح الكيان</td></tr>
+<tr><td>Weak Entity</td><td style="color:#94a3b8">جدول + FK للمالك</td><td style="color:var(--ac2)">{FK_المالك + Partial Key}</td></tr>
+<tr><td>1:1 Relationship</td><td style="color:#94a3b8">FK في الجدول بـ Total Participation</td><td style="color:var(--ac2)">لا جدول جديد عادةً</td></tr>
+<tr><td>1:N Relationship</td><td style="color:#94a3b8">FK في جدول جانب N</td><td style="color:var(--ac2)">لا جدول جديد</td></tr>
+<tr><td>M:N Relationship</td><td style="color:#94a3b8">جدول Junction جديد</td><td style="color:var(--ac2)">{FK1 + FK2}</td></tr>
+<tr><td>Multi-valued Attr</td><td style="color:#94a3b8">جدول جديد</td><td style="color:var(--ac2)">{FK_entity + الخاصية}</td></tr>
+<tr><td>N-ary Relationship</td><td style="color:#94a3b8">جدول علاقة جديد</td><td style="color:var(--ac2)">{FK1 + FK2 + ... + FKn}</td></tr>
+<tr><td>Composite Attr</td><td style="color:#94a3b8">تُضاف مكوناتها البسيطة</td><td style="color:var(--ac2)">لا جدول جديد</td></tr>
+<tr><td>Derived Attr</td><td style="color:#94a3b8">لا تُخزَّن — تُحسب عند الطلب</td><td style="color:var(--ac2)">—</td></tr>
+</tbody></table></div>`;
+C["9_اختبار"]=`<div class="st">اختبر نفسك — الفصل التاسع</div>
+<div class="qq"><div class="qt">١. كيف نتعامل مع علاقة M:N في التحويل؟</div>
+<div class="qo" onclick="ans(this,false,'q9a')"><div class="ol">أ</div>نضيف FK في أحد الجدولين</div>
+<div class="qo" onclick="ans(this,true,'q9a')"><div class="ol">ب</div>ننشئ جدول Junction جديد يحتوي FKs كلا الكيانين + خصائص العلاقة كـ PK</div>
+<div class="qo" onclick="ans(this,false,'q9a')"><div class="ol">ج</div>ندمج الكيانين في جدول واحد</div>
+<div id="q9a" class="qr">M:N تحتاج جدول Junction منفصل. WORKS_ON = {ESSN, PNO, Hours} بمفتاح {ESSN, PNO}.</div></div>
+<div class="qq"><div class="qt">٢. ما هو مفتاح جدول DEPENDENT بعد التحويل؟</div>
+<div class="qo" onclick="ans(this,false,'q9b')"><div class="ol">أ</div>Dependent_name فقط</div>
+<div class="qo" onclick="ans(this,true,'q9b')"><div class="ol">ب</div>{ESSN, Dependent_name} — FK المالك + الـ Partial Key</div>
+<div class="qo" onclick="ans(this,false,'q9b')"><div class="ol">ج</div>ESSN فقط</div>
+<div id="q9b" class="qr">مفتاح الكيان الضعيف = {PK المالك كـ FK + Partial Key}. DEPENDENT = {ESSN + Dependent_name}.</div></div>
+<div class="qq"><div class="qt">٣. أين نضع الـ FK في علاقة 1:N؟</div>
+<div class="qo" onclick="ans(this,false,'q9c')"><div class="ol">أ</div>في جدول الجانب 1</div>
+<div class="qo" onclick="ans(this,true,'q9c')"><div class="ol">ب</div>في جدول الجانب N — يُشير لـ PK الجانب 1</div>
+<div class="qo" onclick="ans(this,false,'q9c')"><div class="ol">ج</div>في جدول منفصل دائماً</div>
+<div id="q9c" class="qr">في 1:N: FK الجانب 1 يذهب لجدول الجانب N. مثال: DNO في EMPLOYEE يُشير لـ DEPARTMENT.Dnumber.</div></div>
+<div class="qq"><div class="qt">٤. كيف نتعامل مع Multivalued Attribute؟</div>
+<div class="qo" onclick="ans(this,false,'q9d')"><div class="ol">أ</div>نضيفها كعمود عادي في الجدول الأصلي</div>
+<div class="qo" onclick="ans(this,true,'q9d')"><div class="ol">ب</div>ننشئ جدولاً جديداً: الخاصية + FK للجدول الأصلي، ومجموعهما PK</div>
+<div class="qo" onclick="ans(this,false,'q9d')"><div class="ol">ج</div>نحذفها — العلائقي لا يدعمها</div>
+<div id="q9d" class="qr">{Locations} لـ DEPARTMENT → جدول DEPT_LOCATIONS(Dnumber, Dlocation) حيث PK = {Dnumber, Dlocation}.</div></div>`;
+
+// Add CSS animation via JS
+const styleEl = document.createElement('style');
+styleEl.textContent = '@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}';
+document.head.appendChild(styleEl);
+</script>
+</body>
+</html>
